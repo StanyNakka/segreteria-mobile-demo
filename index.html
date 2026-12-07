@@ -138,7 +138,38 @@ async function unwrapKey(shared,salt){const ikm=await crypto.subtle.importKey('r
 async function decryptEnvelope(env){const rec=await readIdentity();if(!rec)throw Error('Identità privata non disponibile in questo profilo');if(env?.schema!=='segmobile-device-envelope-v1'||!Array.isArray(env.recipients))throw Error('Formato archivio cifrato non valido');const fp=(await identityPayload(rec)).fingerprint;const r=env.recipients.find(x=>x.fingerprint===fp);if(!r)throw Error('Questo dispositivo non è fra i destinatari autorizzati dell’archivio');const eph=await crypto.subtle.importKey('jwk',r.ephemeralPublicKey,{name:'ECDH',namedCurve:'P-256'},false,[]);const shared=await crypto.subtle.deriveBits({name:'ECDH',public:eph},rec.privateKey,256);const wk=await unwrapKey(shared,ub64(r.salt));const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(r.iv)},wk,ub64(r.wrappedKey));const aes=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(env.iv)},aes,ub64(env.ciphertext));const content=JSON.parse(decoder.decode(plain));if(content.schema==='segmobile-demo-archive-v1'&&Array.isArray(content.authorities)){return validateArchive({schema:'segreteria-mobile-v1',version:1,autorita:content.authorities.map((a,i)=>{const name=a.name||'';const parts=name.trim().split(/\s+/);return {id:'DEMO'+i,cognome:parts.slice(-2,-1)[0]||'PROVA',nome:parts.at(-1)||'Test',titolo:parts.slice(0,-2).join(' '),incarico:a.role||'Incarico fittizio',categoria:'A',codice:'A'+(i+1),ex:false}})})}return validateArchive(content)}
 function restoreArchive(){try{if(localStorage.getItem(ARCHIVE_KEY)){archiveStatus('Archivio cifrato salvato · bloccato');archiveMessage('Archivio presente. Premi «Sblocca archivio salvato».')}}catch(e){archiveMessage('Memoria locale non disponibile: '+e.message)}}
 $('archiveImport').onclick=async()=>{const f=$('archiveFile').files[0];if(!f){archiveMessage('Seleziona un file JSON cifrato.');return}if(f.size>30*1024*1024){archiveMessage('File troppo grande.');return}try{const raw=JSON.parse(await f.text()),a=await decryptEnvelope(raw);if(!confirm('Importare '+a.autorita.length+' autorità cifrate?'))return;await saveEncryptedArchive(raw);activateArchive(a);archiveMessage('Importazione riuscita. Salvato soltanto il file cifrato.')}catch(e){archiveMessage('Importazione non riuscita: '+e.message)}};
-$('archiveUnlock').onclick=async()=>{try{const stored=localStorage.getItem(ARCHIVE_KEY);if(!stored)throw Error('Nessun archivio cifrato salvato.');activateArchive(await decryptEnvelope(JSON.parse(stored)));archiveMessage('Archivio salvato sbloccato.')}catch(e){archiveMessage('Sblocco non riuscito: '+e.message)}};
+// PASSO 76D - Sblocco archivio da IndexedDB.
+// Compatibilità con gli archivi precedenti in localStorage.
+
+$('archiveUnlock').onclick = async () => {
+  try {
+
+    let archivio = await readEncryptedArchive();
+
+    if (!archivio) {
+      const precedente = localStorage.getItem(ARCHIVE_KEY);
+
+      if (precedente) {
+        archivio = JSON.parse(precedente);
+      }
+    }
+
+    if (!archivio) {
+      throw new Error('Nessun archivio cifrato salvato.');
+    }
+
+    const contenuto = await decryptEnvelope(archivio);
+
+    activateArchive(contenuto);
+
+    archiveMessage('Archivio salvato sbloccato.');
+
+  } catch (e) {
+
+    archiveMessage('Sblocco non riuscito: ' + e.message);
+
+  }
+};try{const stored=localStorage.getItem(ARCHIVE_KEY);if(!stored)throw Error('Nessun archivio cifrato salvato.');activateArchive(await decryptEnvelope(JSON.parse(stored)));archiveMessage('Archivio salvato sbloccato.')}catch(e){archiveMessage('Sblocco non riuscito: '+e.message)}};
 $('archiveReset').onclick=()=>{if(!confirm('Cancellare l’archivio cifrato locale e ripristinare i dati fittizi? La chiave privata non sarà cancellata.'))return;localStorage.removeItem(ARCHIVE_KEY);data=JSON.parse(JSON.stringify(demoData));archiveVersion=0;selected=null;$('detail').style.display='none';$('q').value='';$('cat').value='';archiveStatus('Archivio dimostrativo incorporato · 2 autorità');archiveMessage('Demo ripristinata.');render()};
 function field(label,val){if(val===undefined||val===null||String(val).trim()==='')return null;const d=document.createElement('div');d.className='field';const b=document.createElement('b');b.textContent=label;const v=document.createElement('span');v.textContent=val;d.append(b,v);return d}
 function appendFields(node,items){node.replaceChildren();for(const [label,val] of items){const f=field(label,val);if(f)node.append(f)}if(!node.children.length)node.textContent='Nessun dato disponibile.'}
