@@ -63,6 +63,18 @@ async function readEncryptedArchive() {
     db.close();
   }
 }
+async function deleteEncryptedArchive() {
+  const db = await openArchiveDB();
+  try {
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(ARCHIVE_STORE, 'readwrite');
+      tx.objectStore(ARCHIVE_STORE).delete('current');
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error('Cancellazione interrotta.'));
+    });
+  } finally { db.close(); }
+}
 let archiveVersion=0;
 function archiveStatus(message){$('archiveStatus').textContent=message}
 function archiveMessage(message){$('archiveMessage').textContent=message}
@@ -136,7 +148,18 @@ $('identityExport').onclick=async()=>{try{const rec=await readIdentity();if(!rec
 function ub64(s){if(typeof s!=='string'||!/^[A-Za-z0-9_-]+$/.test(s))throw Error('Base64 non valido');const a=atob(s.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(a,c=>c.charCodeAt(0))}
 async function unwrapKey(shared,salt){const ikm=await crypto.subtle.importKey('raw',shared,'HKDF',false,['deriveKey']);return crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt,info:encoder.encode('SegMobile-V20-wrap-v1')},ikm,{name:'AES-GCM',length:256},false,['decrypt'])}
 async function decryptEnvelope(env){const rec=await readIdentity();if(!rec)throw Error('Identità privata non disponibile in questo profilo');if(env?.schema!=='segmobile-device-envelope-v1'||!Array.isArray(env.recipients))throw Error('Formato archivio cifrato non valido');const fp=(await identityPayload(rec)).fingerprint;const r=env.recipients.find(x=>x.fingerprint===fp);if(!r)throw Error('Questo dispositivo non è fra i destinatari autorizzati dell’archivio');const eph=await crypto.subtle.importKey('jwk',r.ephemeralPublicKey,{name:'ECDH',namedCurve:'P-256'},false,[]);const shared=await crypto.subtle.deriveBits({name:'ECDH',public:eph},rec.privateKey,256);const wk=await unwrapKey(shared,ub64(r.salt));const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(r.iv)},wk,ub64(r.wrappedKey));const aes=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(env.iv)},aes,ub64(env.ciphertext));const content=JSON.parse(decoder.decode(plain));if(content.schema==='segmobile-demo-archive-v1'&&Array.isArray(content.authorities)){return validateArchive({schema:'segreteria-mobile-v1',version:1,autorita:content.authorities.map((a,i)=>{const name=a.name||'';const parts=name.trim().split(/\s+/);return {id:'DEMO'+i,cognome:parts.slice(-2,-1)[0]||'PROVA',nome:parts.at(-1)||'Test',titolo:parts.slice(0,-2).join(' '),incarico:a.role||'Incarico fittizio',categoria:'A',codice:'A'+(i+1),ex:false}})})}return validateArchive(content)}
-function restoreArchive(){try{if(localStorage.getItem(ARCHIVE_KEY)){archiveStatus('Archivio cifrato salvato · bloccato');archiveMessage('Archivio presente. Premi «Sblocca archivio salvato».')}}catch(e){archiveMessage('Memoria locale non disponibile: '+e.message)}}
+async function restoreArchive(){
+  try {
+    const archivio = await readEncryptedArchive();
+    const precedente = archivio ? null : localStorage.getItem(ARCHIVE_KEY);
+    if (archivio || precedente) {
+      archiveStatus('Archivio cifrato salvato · bloccato');
+      archiveMessage('Archivio presente. Premi «Sblocca archivio salvato».');
+    }
+  } catch (e) {
+    archiveMessage('Controllo archivio non riuscito: ' + e.message);
+  }
+}
 $('archiveImport').onclick=async()=>{const f=$('archiveFile').files[0];if(!f){archiveMessage('Seleziona un file JSON cifrato.');return}if(f.size>30*1024*1024){archiveMessage('File troppo grande.');return}try{const raw=JSON.parse(await f.text()),a=await decryptEnvelope(raw);if(!confirm('Importare '+a.autorita.length+' autorità cifrate?'))return;await saveEncryptedArchive(raw);activateArchive(a);archiveMessage('Importazione riuscita. Salvato soltanto il file cifrato.')}catch(e){archiveMessage('Importazione non riuscita: '+e.message)}};
 // PASSO 76D - Sblocco archivio da IndexedDB.
 // Compatibilità con gli archivi precedenti in localStorage.
@@ -169,8 +192,18 @@ $('archiveUnlock').onclick = async () => {
     archiveMessage('Sblocco non riuscito: ' + e.message);
 
   }
-};if(!stored)throw Error('Nessun archivio cifrato salvato.');activateArchive(await decryptEnvelope(JSON.parse(stored)));archiveMessage('Archivio salvato sbloccato.')}catch(e){archiveMessage('Sblocco non riuscito: '+e.message)}};
-$('archiveReset').onclick=()=>{if(!confirm('Cancellare l’archivio cifrato locale e ripristinare i dati fittizi? La chiave privata non sarà cancellata.'))return;localStorage.removeItem(ARCHIVE_KEY);data=JSON.parse(JSON.stringify(demoData));archiveVersion=0;selected=null;$('detail').style.display='none';$('q').value='';$('cat').value='';archiveStatus('Archivio dimostrativo incorporato · 2 autorità');archiveMessage('Demo ripristinata.');render()};
+};
+$('archiveReset').onclick=async()=>{
+  if(!confirm('Cancellare l’archivio cifrato locale e ripristinare i dati fittizi? La chiave privata non sarà cancellata.'))return;
+  try {
+    await deleteEncryptedArchive();
+    localStorage.removeItem(ARCHIVE_KEY);
+    data=JSON.parse(JSON.stringify(demoData));archiveVersion=0;selected=null;
+    $('detail').style.display='none';$('q').value='';$('cat').value='';
+    archiveStatus('Archivio dimostrativo incorporato · 2 autorità');
+    archiveMessage('Demo ripristinata.');render();
+  } catch(e) {archiveMessage('Ripristino non riuscito: '+e.message);}
+};
 function field(label,val){if(val===undefined||val===null||String(val).trim()==='')return null;const d=document.createElement('div');d.className='field';const b=document.createElement('b');b.textContent=label;const v=document.createElement('span');v.textContent=val;d.append(b,v);return d}
 function appendFields(node,items){node.replaceChildren();for(const [label,val] of items){const f=field(label,val);if(f)node.append(f)}if(!node.children.length)node.textContent='Nessun dato disponibile.'}
 function render(){const q=$('q').value.trim().toLocaleLowerCase('it');const cat=$('cat').value;const filtered=data.filter(x=>(!q||[x.titolo,x.cognome,x.nome,x.incarico,x.codice,x.categoria,x.exp].join(' ').toLocaleLowerCase('it').includes(q))&&(!cat||x.categoria===cat)&&(state==='tutti'||x.ex));$('count').textContent=filtered.length+' risultati';$('results').replaceChildren();for(const x of filtered){const b=document.createElement('button');b.className='result';const strong=document.createElement('strong');strong.textContent=[x.titolo,x.cognome,x.nome].filter(Boolean).join(' ');const job=document.createElement('div');job.className='job';job.textContent=x.incarico;const tags=document.createElement('div');for(const v of ['Categoria '+x.categoria+(x.ex?' - EX':''),x.codice]){const s=document.createElement('span');s.className='tag';s.textContent=v;tags.append(s)}b.append(strong,job,tags);b.onclick=()=>openDetail(x);$('results').append(b)}}
@@ -262,7 +295,7 @@ $('selfTest').onclick=async()=>{
   const env={schema:'segmobile-device-envelope-v1',createdAt:new Date().toISOString(),iv:b64(iv),ciphertext:b64(ciphertext),recipients:[{fingerprint:(await identityPayload(rec)).fingerprint,label:rec.label,ephemeralPublicKey:await crypto.subtle.exportKey('jwk',eph.publicKey),salt:b64(salt),iv:b64(wiv),wrappedKey:b64(wrapped)}]};
   const decrypted=await decryptEnvelope(env);
   if(decrypted.autorita.length!==3)throw Error('Numero di autorità non corretto.');
-  localStorage.setItem(ARCHIVE_KEY,JSON.stringify(env));activateArchive(decrypted);
+  await saveEncryptedArchive(env);activateArchive(decrypted);
   $('selfTestStatus').textContent='PROVA RIUSCITA: archivio cifrato e decifrato, 3 autorità fittizie visualizzate. Archivio cifrato salvato per la riapertura.';
  }catch(e){$('selfTestStatus').textContent='PROVA NON RIUSCITA: '+e.message;}
  finally{btn.disabled=false;}
