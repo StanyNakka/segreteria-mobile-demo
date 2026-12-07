@@ -5,6 +5,64 @@ let state='tutti';let selected=null;
 const $=id=>document.getElementById(id);
 const demoData=JSON.parse(JSON.stringify(data));
 const ARCHIVE_KEY='segreteriaMobileDemoV21DeviceEnvelope';
+ // PASSO 76B - Archivio cifrato in IndexedDB.
+// Database separato da quello delle identità crittografiche.
+
+const ARCHIVE_DB = 'segmobile-v23-archive';
+const ARCHIVE_STORE = 'encryptedArchives';
+
+function openArchiveDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(ARCHIVE_DB, 1);
+
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(ARCHIVE_STORE)) {
+        db.createObjectStore(ARCHIVE_STORE);
+      }
+    };
+
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+    req.onblocked = () =>
+      reject(new Error('Archivio IndexedDB bloccato.'));
+  });
+}
+
+async function saveEncryptedArchive(envelope) {
+  const db = await openArchiveDB();
+
+  try {
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(ARCHIVE_STORE, 'readwrite');
+
+      tx.objectStore(ARCHIVE_STORE).put(envelope, 'current');
+
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () =>
+        reject(tx.error || new Error('Salvataggio interrotto.'));
+    });
+  } finally {
+    db.close();
+  }
+}
+
+async function readEncryptedArchive() {
+  const db = await openArchiveDB();
+
+  try {
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(ARCHIVE_STORE, 'readonly');
+      const req = tx.objectStore(ARCHIVE_STORE).get('current');
+
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+  } finally {
+    db.close();
+  }
+}
 let archiveVersion=0;
 function archiveStatus(message){$('archiveStatus').textContent=message}
 function archiveMessage(message){$('archiveMessage').textContent=message}
