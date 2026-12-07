@@ -29,11 +29,17 @@ if (
 
 x.id = String(id);
 
-for (const k of ['cognome', 'nome', 'incarico', 'categoria', 'codice']) {
+
+for (const k of ['cognome', 'nome', 'categoria', 'codice']) {
   if (typeof x[k] !== 'string' || !x[k].trim()) {
     throw Error('Campo ' + k + ' mancante nel record ' + (i + 1));
   }
 }
+
+if (typeof x.incarico !== 'string') {
+  throw Error('Campo incarico non valido nel record ' + (i + 1));
+}
+
 
  if(ids.has(x.id))throw Error('ID duplicato: '+x.id);ids.add(x.id);
  if(!['A','B','C','D','E','NN','NZ'].includes(x.categoria))throw Error('Categoria non valida.');
