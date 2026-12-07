@@ -169,7 +169,7 @@ $('archiveUnlock').onclick = async () => {
     archiveMessage('Sblocco non riuscito: ' + e.message);
 
   }
-};try{const stored=localStorage.getItem(ARCHIVE_KEY);if(!stored)throw Error('Nessun archivio cifrato salvato.');activateArchive(await decryptEnvelope(JSON.parse(stored)));archiveMessage('Archivio salvato sbloccato.')}catch(e){archiveMessage('Sblocco non riuscito: '+e.message)}};
+};if(!stored)throw Error('Nessun archivio cifrato salvato.');activateArchive(await decryptEnvelope(JSON.parse(stored)));archiveMessage('Archivio salvato sbloccato.')}catch(e){archiveMessage('Sblocco non riuscito: '+e.message)}};
 $('archiveReset').onclick=()=>{if(!confirm('Cancellare l’archivio cifrato locale e ripristinare i dati fittizi? La chiave privata non sarà cancellata.'))return;localStorage.removeItem(ARCHIVE_KEY);data=JSON.parse(JSON.stringify(demoData));archiveVersion=0;selected=null;$('detail').style.display='none';$('q').value='';$('cat').value='';archiveStatus('Archivio dimostrativo incorporato · 2 autorità');archiveMessage('Demo ripristinata.');render()};
 function field(label,val){if(val===undefined||val===null||String(val).trim()==='')return null;const d=document.createElement('div');d.className='field';const b=document.createElement('b');b.textContent=label;const v=document.createElement('span');v.textContent=val;d.append(b,v);return d}
 function appendFields(node,items){node.replaceChildren();for(const [label,val] of items){const f=field(label,val);if(f)node.append(f)}if(!node.children.length)node.textContent='Nessun dato disponibile.'}
