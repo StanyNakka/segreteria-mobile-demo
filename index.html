@@ -15,7 +15,26 @@ function validateArchive(raw){
  if(!Array.isArray(raw.autorita)||raw.autorita.length<1||raw.autorita.length>10000)throw Error('Elenco autorità non valido.');
  const ids=new Set();const cleaned=raw.autorita.map((x,i)=>{
  if(!x||typeof x!=='object'||Array.isArray(x))throw Error('Record '+(i+1)+' non valido.');
- for(const k of ['id','cognome','nome','incarico','categoria','codice'])if(typeof x[k]!=='string'||!x[k].trim())throw Error('Campo '+k+' mancante nel record '+(i+1));
+
+const id = x.id;
+
+if (
+  !(
+    (typeof id === 'string' && id.trim() !== '') ||
+    (typeof id === 'number' && Number.isSafeInteger(id) && id >= 0)
+  )
+) {
+  throw Error('Campo id mancante o non valido nel record ' + (i + 1));
+}
+
+x.id = String(id);
+
+for (const k of ['cognome', 'nome', 'incarico', 'categoria', 'codice']) {
+  if (typeof x[k] !== 'string' || !x[k].trim()) {
+    throw Error('Campo ' + k + ' mancante nel record ' + (i + 1));
+  }
+}
+
  if(ids.has(x.id))throw Error('ID duplicato: '+x.id);ids.add(x.id);
  if(!['A','B','C','D','E','NN','NZ'].includes(x.categoria))throw Error('Categoria non valida.');
  if(Object.values(x).some(v=>typeof v==='object'&&v!==null))throw Error('Campo complesso non supportato.');
