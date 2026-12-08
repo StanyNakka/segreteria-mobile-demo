@@ -184,68 +184,67 @@ $('archiveImport').onclick = async () => {
         const a = await decryptEnvelope(raw);
 
      
-// PASSO 106C - Protezione dalle versioni precedenti.
 
-const archivioSalvato = await readEncryptedArchive();
+    // PASSO 107I - Protezione cronologica degli archivi FULL.
 
-if (archivioSalvato) {
+    const archivioSalvato = await readEncryptedArchive();
 
-    const precedente = await decryptEnvelope(archivioSalvato);
+    if (archivioSalvato) {
 
-    const versionePrecedente = Number(precedente.version);
-    const versioneNuova = Number(a.version);
+        const precedente = await decryptEnvelope(archivioSalvato);
 
- 
-const dataPrecedente = precedente.generatoIlUtc;
-const dataNuova = a.generatoIlUtc;
+        const versionePrecedente = Number(precedente.version);
+        const versioneNuova = Number(a.version);
 
-if (dataPrecedente && dataNuova) {
+        if (!Number.isSafeInteger(versionePrecedente) ||
+            !Number.isSafeInteger(versioneNuova) ||
+            versionePrecedente < 1 ||
+            versioneNuova < 1) {
 
-    const istantePrecedente = Date.parse(dataPrecedente);
-    const istanteNuovo = Date.parse(dataNuova);
+            throw new Error('Versione archivio non valida.');
+        }
 
-    if (!Number.isFinite(istantePrecedente) ||
-        !Number.isFinite(istanteNuovo)) {
-        throw new Error(
-            'Data UTC dell’archivio non valida.'
-        );
+        // Controllo compatibilità con i vecchi archivi.
+        if (versioneNuova < versionePrecedente) {
+
+            throw new Error(
+                'Importazione bloccata: archivio versione ' +
+                versioneNuova +
+                ' precedente alla versione ' +
+                versionePrecedente +
+                ' già salvata.'
+            );
+        }
+
+        const dataPrecedente = precedente.generatoIlUtc;
+        const dataNuova = a.generatoIlUtc;
+
+        if (dataPrecedente && dataNuova) {
+
+            const istantePrecedente = Date.parse(dataPrecedente);
+            const istanteNuovo = Date.parse(dataNuova);
+
+            if (!Number.isFinite(istantePrecedente) ||
+                !Number.isFinite(istanteNuovo)) {
+
+                throw new Error(
+                    'Data UTC dell’archivio non valida.'
+                );
+            }
+
+            if (istanteNuovo < istantePrecedente) {
+
+                throw new Error(
+                    'Importazione bloccata: archivio generato il ' +
+                    dataNuova +
+                    ' precedente all’archivio salvato del ' +
+                    dataPrecedente +
+                    '.'
+                );
+            }
+        }
     }
 
-}
-
- 
-if (istanteNuovo < istantePrecedente) {
-    throw new Error(
-        'Importazione bloccata: archivio generato il ' +
-        dataNuova +
-        ' precedente all’archivio salvato del ' +
-        dataPrecedente +
-        '.'
-    );
-}
-
-
-
-    if (!Number.isSafeInteger(versionePrecedente) ||
-        !Number.isSafeInteger(versioneNuova) ||
-        versionePrecedente < 1 ||
-        versioneNuova < 1) {
-        throw new Error('Versione archivio non valida.');
-    }
-
-    if (versioneNuova < versionePrecedente) {
-
-        throw new Error(
-            'Importazione bloccata: archivio versione ' +
-            versioneNuova +
-            ' precedente alla versione ' +
-            versionePrecedente +
-            ' già salvata.'
-        );
-
-    }
-
-}
 
 
         if (!confirm(
