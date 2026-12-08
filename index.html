@@ -160,7 +160,53 @@ async function restoreArchive(){
     archiveMessage('Controllo archivio non riuscito: ' + e.message);
   }
 }
-$('archiveImport').onclick=async()=>{const f=$('archiveFile').files[0];if(!f){archiveMessage('Seleziona un file JSON cifrato.');return}if(f.size>30*1024*1024){archiveMessage('File troppo grande.');return}try{const raw=JSON.parse(await f.text()),a=await decryptEnvelope(raw);if(!confirm('Importare '+a.autorita.length+' autorità cifrate?'))return;await saveEncryptedArchive(raw);activateArchive(a);archiveMessage('Importazione riuscita. Salvato soltanto il file cifrato.')}catch(e){archiveMessage('Importazione non riuscita: '+e.message)}};
+
+// PASSO 106B - Importazione archivio cifrato.
+// Codice formattato per facilitare le modifiche successive.
+
+$('archiveImport').onclick = async () => {
+
+    const f = $('archiveFile').files[0];
+
+    if (!f) {
+        archiveMessage('Seleziona un file JSON cifrato.');
+        return;
+    }
+
+    if (f.size > 30 * 1024 * 1024) {
+        archiveMessage('File troppo grande.');
+        return;
+    }
+
+    try {
+
+        const raw = JSON.parse(await f.text());
+        const a = await decryptEnvelope(raw);
+
+        if (!confirm(
+            'Importare ' + a.autorita.length + ' autorità cifrate?'
+        )) {
+            return;
+        }
+
+        await saveEncryptedArchive(raw);
+
+        activateArchive(a);
+
+        archiveMessage(
+            'Importazione riuscita. Salvato soltanto il file cifrato.'
+        );
+
+    } catch (e) {
+
+        archiveMessage(
+            'Importazione non riuscita: ' + e.message
+        );
+
+    }
+
+};
+
 // PASSO 76D - Sblocco archivio da IndexedDB.
 // Compatibilità con gli archivi precedenti in localStorage.
 
