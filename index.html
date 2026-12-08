@@ -81,7 +81,16 @@ function archiveMessage(message){$('archiveMessage').textContent=message}
 function validateArchive(raw){
  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Formato archivio non valido.');
  if(raw.schema!=='segreteria-mobile-v1')throw Error('Formato archivio non riconosciuto.');
- if(!Number.isSafeInteger(raw.version)||raw.version<1)throw Error('Versione non valida.');
+ if(!Number.isif (
+    !Number.isSafeInteger(raw.version) ||
+    raw.version < 1 ||
+    raw.version > 2
+) {
+    throw Error(
+        'Versione tecnica dell’archivio non supportata: ' +
+        raw.version
+    );
+}SafeInteger(raw.version)||raw.version<1)throw Error('Versione non valida.');
  if(!Array.isArray(raw.autorita)||raw.autorita.length<1||raw.autorita.length>10000)throw Error('Elenco autorità non valido.');
  const ids=new Set();const cleaned=raw.autorita.map((x,i)=>{
  if(!x||typeof x!=='object'||Array.isArray(x))throw Error('Record '+(i+1)+' non valido.');
