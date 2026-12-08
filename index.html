@@ -106,26 +106,37 @@ for (const k of ['cognome', 'nome', 'categoria', 'codice']) {
   }
 }
 
+
 if (typeof x.incarico !== 'string') {
   throw Error('Campo incarico non valido nel record ' + (i + 1));
 }
 
+if(ids.has(x.id))throw Error('ID duplicato: '+x.id);
+ids.add(x.id);
 
- if(ids.has(x.id))throw Error('ID duplicato: '+x.id);ids.add(x.id);
- if(!['A','B','C','D','E','NN','NZ'].includes(x.categoria))throw Error('Categoria non valida.');
- if(Object.values(x).some(v=>typeof v==='object'&&v!==null))throw Error('Campo complesso non supportato.');
- return {...x,ex:x.ex===true};});
- return {schema:raw.schema,version:raw.vereturn {
-    schema: raw.schema,
-    version: raw.version,
-    generatoIlUtc: typeof raw.generatoIlUtc === 'string'
-        ? raw.generatoIlUtc
-        : '',
-    autorita: cleaned
-};rsion,generatedAt:typeof raw.generatedAt==='string'?raw.generatedAt:'',autorita:cleaned};
+if(!['A','B','C','D','E','NN','NZ'].includes(x.categoria))
+  throw Error('Categoria non valida.');
+
+if(Object.values(x).some(v=>typeof v==='object'&&v!==null))
+  throw Error('Campo complesso non supportato.');
+
+return {...x,ex:x.ex===true};
+});
+
+return {
+  schema: raw.schema,
+  version: raw.version,
+  generatoIlUtc: typeof raw.generatoIlUtc === 'string'
+    ? raw.generatoIlUtc
+    : '',
+  autorita: cleaned
+};
 }
+
 function activateArchive(a){data=a.autorita;archiveVersion=a.version;selected=null;$('detail').style.display='none';$('q').value='';$('cat').value='';archiveStatus('Archivio sbloccato · versione '+a.version+' · '+data.length+' autorità');render()}
+
 const ID_DB='segmobile-v21-identity-demo',ID_STORE='keys',encoder=new TextEncoder(),decoder=new TextDecoder();
+
 function openIdentityDB(){return new Promise((resolve,reject)=>{
  const req=indexedDB.open(ID_DB);
  req.onerror=()=>reject(req.error);
@@ -142,19 +153,33 @@ function openIdentityDB(){return new Promise((resolve,reject)=>{
   upgrade.onsuccess=()=>resolve(upgrade.result);
  };
 })}
+
 async function readIdentityFromDB(name){return new Promise((resolve,reject)=>{const req=indexedDB.open(name);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result;if(!db.objectStoreNames.contains(ID_STORE)){db.close();resolve(null);return;}const tx=db.transaction(ID_STORE,'readonly');const q=tx.objectStore(ID_STORE).get('identity');q.onsuccess=()=>resolve(q.result||null);q.onerror=()=>reject(q.error);tx.oncomplete=()=>db.close();}})}
+
 async function readIdentity(){return (await readIdentityFromDB('segmobile-v20-identity-demo')) || (await readIdentityFromDB(ID_DB));}
+
 async function saveIdentity(rec){const db=await openIdentityDB();return new Promise((resolve,reject)=>{const t=db.transaction(ID_STORE,'readwrite');t.objectStore(ID_STORE).put(rec,'identity');t.oncomplete=()=>{db.close();resolve()};t.onerror=()=>reject(t.error)})}
+
 function hex(buffer){return [...new Uint8Array(buffer)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+
 async function identityPayload(rec){const j=await crypto.subtle.exportKey('jwk',rec.publicKey);const canonical=JSON.stringify({crv:j.crv,kty:j.kty,x:j.x,y:j.y});const fingerprint=hex(await crypto.subtle.digest('SHA-256',encoder.encode(canonical)));return {schema:'segmobile-device-registration-v1',label:rec.label,createdAt:rec.createdAt,fingerprint,publicKey:{kty:j.kty,crv:j.crv,x:j.x,y:j.y,ext:true,key_ops:[]}}}
+
 function downloadJSON(obj,name){const u=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+
 async function checkIdentity(){if(!window.isSecureContext||!crypto?.subtle)throw Error('Richiesto contesto sicuro (HTTPS o localhost).');const rec=await readIdentity();$('identityStatus').textContent=rec?'Identità trovata (V20/V21): '+rec.label+' · '+(await identityPayload(rec)).fingerprint.slice(0,20)+'…':'Nessuna identità presente in questo profilo.';return rec}
+
 $('identityCheck').onclick=()=>checkIdentity().catch(e=>$('identityStatus').textContent='Errore: '+e.message);
+
 $('identityGenerate').onclick=async()=>{try{if(await readIdentity())throw Error('Identità già presente (V20 o V21). Non generare nuove chiavi.');if(!confirm('Generare una nuova identità di prova?'))return;const pair=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveBits']);await saveIdentity({privateKey:pair.privateKey,publicKey:pair.publicKey,label:$('deviceLabel').value.trim()||'Dispositivo TEST',createdAt:new Date().toISOString()});await checkIdentity()}catch(e){$('identityStatus').textContent='Errore: '+e.message}};
+
 $('identityExport').onclick=async()=>{try{const rec=await readIdentity();if(!rec)throw Error('Nessuna identità presente');downloadJSON(await identityPayload(rec),'Registrazione_Dispositivo_V21.json')}catch(e){$('identityStatus').textContent='Errore: '+e.message}};
+
 function ub64(s){if(typeof s!=='string'||!/^[A-Za-z0-9_-]+$/.test(s))throw Error('Base64 non valido');const a=atob(s.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(a,c=>c.charCodeAt(0))}
+
 async function unwrapKey(shared,salt){const ikm=await crypto.subtle.importKey('raw',shared,'HKDF',false,['deriveKey']);return crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt,info:encoder.encode('SegMobile-V20-wrap-v1')},ikm,{name:'AES-GCM',length:256},false,['decrypt'])}
+
 async function decryptEnvelope(env){const rec=await readIdentity();if(!rec)throw Error('Identità privata non disponibile in questo profilo');if(env?.schema!=='segmobile-device-envelope-v1'||!Array.isArray(env.recipients))throw Error('Formato archivio cifrato non valido');const fp=(await identityPayload(rec)).fingerprint;const r=env.recipients.find(x=>x.fingerprint===fp);if(!r)throw Error('Questo dispositivo non è fra i destinatari autorizzati dell’archivio');const eph=await crypto.subtle.importKey('jwk',r.ephemeralPublicKey,{name:'ECDH',namedCurve:'P-256'},false,[]);const shared=await crypto.subtle.deriveBits({name:'ECDH',public:eph},rec.privateKey,256);const wk=await unwrapKey(shared,ub64(r.salt));const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(r.iv)},wk,ub64(r.wrappedKey));const aes=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(env.iv)},aes,ub64(env.ciphertext));const content=JSON.parse(decoder.decode(plain));if(content.schema==='segmobile-demo-archive-v1'&&Array.isArray(content.authorities)){return validateArchive({schema:'segreteria-mobile-v1',version:1,autorita:content.authorities.map((a,i)=>{const name=a.name||'';const parts=name.trim().split(/\s+/);return {id:'DEMO'+i,cognome:parts.slice(-2,-1)[0]||'PROVA',nome:parts.at(-1)||'Test',titolo:parts.slice(0,-2).join(' '),incarico:a.role||'Incarico fittizio',categoria:'A',codice:'A'+(i+1),ex:false}})})}return validateArchive(content)}
+
 async function restoreArchive(){
   try {
     const archivio = await readEncryptedArchive();
@@ -167,6 +192,7 @@ async function restoreArchive(){
     archiveMessage('Controllo archivio non riuscito: ' + e.message);
   }
 }
+
 
 // PASSO 106B - Importazione archivio cifrato.
 // Codice formattato per facilitare le modifiche successive.
