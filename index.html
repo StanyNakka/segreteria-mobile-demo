@@ -213,6 +213,18 @@ if (dataPrecedente && dataNuova) {
 
 }
 
+ 
+if (istanteNuovo < istantePrecedente) {
+    throw new Error(
+        'Importazione bloccata: archivio generato il ' +
+        dataNuova +
+        ' precedente all’archivio salvato del ' +
+        dataPrecedente +
+        '.'
+    );
+}
+
+
 
     if (!Number.isSafeInteger(versionePrecedente) ||
         !Number.isSafeInteger(versioneNuova) ||
