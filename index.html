@@ -197,6 +197,7 @@ async function restoreArchive(){
 // PASSO 106B - Importazione archivio cifrato.
 // Codice formattato per facilitare le modifiche successive.
 
+
 $('archiveImport').onclick = async () => {
 
     const f = $('archiveFile').files[0];
@@ -216,80 +217,91 @@ $('archiveImport').onclick = async () => {
         const raw = JSON.parse(await f.text());
         const a = await decryptEnvelope(raw);
 
-     
+        // PASSO 108A - Controllo cronologico UTC.
 
-    // PASSO 107I - Protezione cronologica degli archivi FULL.
-
-    const archivioSalvato = await readEncryptedArchive();
-
-    if (archivioSalvato) {
-
-        const precedente = await decryptEnvelope(archivioSalvato);
-
-        const versionePrecedente = Number(precedente.version);
         const versioneNuova = Number(a.version);
 
-        if (!Number.isSafeInteger(versionePrecedente) ||
-            !Number.isSafeInteger(versioneNuova) ||
-            versionePrecedente < 1 ||
+        if (!Number.isSafeInteger(versioneNuova) ||
             versioneNuova < 1) {
-
             throw new Error('Versione archivio non valida.');
         }
 
-        // Controllo compatibilità con i vecchi archivi.
-        if (versioneNuova < versionePrecedente) {
+        const dataNuova = a.generatoIlUtc;
 
+        // I nuovi archivi devono sempre avere una data UTC.
+        if (typeof dataNuova !== 'string' ||
+            !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(dataNuova)) {
             throw new Error(
-                'Importazione bloccata: archivio versione ' +
-                versioneNuova +
-                ' precedente alla versione ' +
-                versionePrecedente +
-                ' già salvata.'
+                'Importazione bloccata: data UTC del file selezionato mancante o non valida.'
             );
         }
 
-      const dataPrecedente = precedente.generatoIlUtc;
-const dataNuova = a.generatoIlUtc;
+        const istanteNuovo = Date.parse(dataNuova);
 
-// Se manca una data UTC, non possiamo stabilire
-// quale archivio sia più recente.
-if (!dataPrecedente || !dataNuova) {
-    throw new Error(
-        'Importazione bloccata: data UTC mancante ' +
-        (!dataPrecedente ? '[ARCHIVIO SALVATO] ' : '') +
-        (!dataNuova ? '[ARCHIVIO SELEZIONATO]' : '')
-    );
-}
-{
-            const istantePrecedente = Date.parse(dataPrecedente);
-            const istanteNuovo = Date.parse(dataNuova);
+        if (!Number.isFinite(istanteNuovo) ||
+            new Date(istanteNuovo).toISOString() !== dataNuova) {
+            throw new Error('Data UTC del file selezionato non valida.');
+        }
 
-            if (!Number.isFinite(istantePrecedente) ||
-                !Number.isFinite(istanteNuovo)) {
+        const archivioSalvato = await readEncryptedArchive();
 
-                throw new Error(
-                    'Data UTC dell’archivio non valida.'
-                );
+        if (archivioSalvato) {
+
+            const precedente = await decryptEnvelope(archivioSalvato);
+            const versionePrecedente = Number(precedente.version);
+
+            if (!Number.isSafeInteger(versionePrecedente) ||
+                versionePrecedente < 1) {
+                throw new Error('Versione dell’archivio salvato non valida.');
             }
 
-            if (istanteNuovo < istantePrecedente) {
+            const dataPrecedente = precedente.generatoIlUtc;
 
-                throw new Error(
-                    'Importazione bloccata: archivio generato il ' +
-                    dataNuova +
-                    ' precedente all’archivio salvato del ' +
-                    dataPrecedente +
-                    '.'
+            if (!dataPrecedente) {
+
+                // Migrazione controllata di un archivio legacy.
+                const autorizzazione = confirm(
+                    'ATTENZIONE: l’archivio salvato non contiene una data UTC.\n\n' +
+                    'Non è possibile stabilire automaticamente quale archivio sia più recente.\n\n' +
+                    'Vuoi autorizzare la sostituzione con il nuovo archivio datato ' +
+                    dataNuova + '?\n\n' +
+                    'Procedi soltanto se hai verificato la provenienza del file.'
                 );
+
+                if (!autorizzazione) {
+                    archiveMessage('Migrazione annullata. Archivio salvato invariato.');
+                    return;
+                }
+
+            } else {
+
+                if (typeof dataPrecedente !== 'string' ||
+                    !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(dataPrecedente)) {
+                    throw new Error('Data UTC dell’archivio salvato non valida.');
+                }
+
+                const istantePrecedente = Date.parse(dataPrecedente);
+
+                if (!Number.isFinite(istantePrecedente) ||
+                    new Date(istantePrecedente).toISOString() !== dataPrecedente) {
+                    throw new Error('Data UTC dell’archivio salvato non valida.');
+                }
+
+                if (istanteNuovo < istantePrecedente) {
+
+                    throw new Error(
+                        'Importazione bloccata: archivio generato il ' +
+                        dataNuova +
+                        ' precedente all’archivio salvato del ' +
+                        dataPrecedente + '.'
+                    );
+                }
             }
         }
-    }
-
-
 
         if (!confirm(
-            'Importare ' + a.autorita.length + ' autorità cifrate?'
+            'Importare ' + a.autorita.length + ' autorità cifrate?\n\n' +
+            'Data UTC: ' + dataNuova
         )) {
             return;
         }
@@ -299,7 +311,8 @@ if (!dataPrecedente || !dataNuova) {
         activateArchive(a);
 
         archiveMessage(
-            'Importazione riuscita. Salvato soltanto il file cifrato.'
+            'Importazione riuscita. Archivio cifrato salvato. Data UTC: ' +
+            dataNuova
         );
 
     } catch (e) {
@@ -311,6 +324,7 @@ if (!dataPrecedente || !dataNuova) {
     }
 
 };
+
 
 // PASSO 76D - Sblocco archivio da IndexedDB.
 // Compatibilità con gli archivi precedenti in localStorage.
