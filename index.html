@@ -216,11 +216,19 @@ $('archiveImport').onclick = async () => {
             );
         }
 
-        const dataPrecedente = precedente.generatoIlUtc;
-        const dataNuova = a.generatoIlUtc;
+      const dataPrecedente = precedente.generatoIlUtc;
+const dataNuova = a.generatoIlUtc;
 
-        if (dataPrecedente && dataNuova) {
+// Se manca una data UTC, non possiamo stabilire
+// quale archivio sia più recente.
+if (!dataPrecedente || !dataNuova) {
+    throw new Error(
+        'Importazione bloccata: data UTC mancante ' +
+        'nell’archivio salvato o in quello selezionato.'
+    );
+}
 
+{
             const istantePrecedente = Date.parse(dataPrecedente);
             const istanteNuovo = Date.parse(dataNuova);
 
