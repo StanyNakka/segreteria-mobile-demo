@@ -195,6 +195,25 @@ if (archivioSalvato) {
     const versionePrecedente = Number(precedente.version);
     const versioneNuova = Number(a.version);
 
+ 
+const dataPrecedente = precedente.generatoIlUtc;
+const dataNuova = a.generatoIlUtc;
+
+if (dataPrecedente && dataNuova) {
+
+    const istantePrecedente = Date.parse(dataPrecedente);
+    const istanteNuovo = Date.parse(dataNuova);
+
+    if (!Number.isFinite(istantePrecedente) ||
+        !Number.isFinite(istanteNuovo)) {
+        throw new Error(
+            'Data UTC dell’archivio non valida.'
+        );
+    }
+
+}
+
+
     if (!Number.isSafeInteger(versionePrecedente) ||
         !Number.isSafeInteger(versioneNuova) ||
         versionePrecedente < 1 ||
