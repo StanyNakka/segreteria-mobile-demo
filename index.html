@@ -183,6 +183,40 @@ $('archiveImport').onclick = async () => {
         const raw = JSON.parse(await f.text());
         const a = await decryptEnvelope(raw);
 
+     
+// PASSO 106C - Protezione dalle versioni precedenti.
+
+const archivioSalvato = await readEncryptedArchive();
+
+if (archivioSalvato) {
+
+    const precedente = await decryptEnvelope(archivioSalvato);
+
+    const versionePrecedente = Number(precedente.version);
+    const versioneNuova = Number(a.version);
+
+    if (!Number.isSafeInteger(versionePrecedente) ||
+        !Number.isSafeInteger(versioneNuova) ||
+        versionePrecedente < 1 ||
+        versioneNuova < 1) {
+        throw new Error('Versione archivio non valida.');
+    }
+
+    if (versioneNuova < versionePrecedente) {
+
+        throw new Error(
+            'Importazione bloccata: archivio versione ' +
+            versioneNuova +
+            ' precedente alla versione ' +
+            versionePrecedente +
+            ' già salvata.'
+        );
+
+    }
+
+}
+
+
         if (!confirm(
             'Importare ' + a.autorita.length + ' autorità cifrate?'
         )) {
