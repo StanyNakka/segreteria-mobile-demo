@@ -115,7 +115,14 @@ if (typeof x.incarico !== 'string') {
  if(!['A','B','C','D','E','NN','NZ'].includes(x.categoria))throw Error('Categoria non valida.');
  if(Object.values(x).some(v=>typeof v==='object'&&v!==null))throw Error('Campo complesso non supportato.');
  return {...x,ex:x.ex===true};});
- return {schema:raw.schema,version:raw.version,generatedAt:typeof raw.generatedAt==='string'?raw.generatedAt:'',autorita:cleaned};
+ return {schema:raw.schema,version:raw.vereturn {
+    schema: raw.schema,
+    version: raw.version,
+    generatoIlUtc: typeof raw.generatoIlUtc === 'string'
+        ? raw.generatoIlUtc
+        : '',
+    autorita: cleaned
+};rsion,generatedAt:typeof raw.generatedAt==='string'?raw.generatedAt:'',autorita:cleaned};
 }
 function activateArchive(a){data=a.autorita;archiveVersion=a.version;selected=null;$('detail').style.display='none';$('q').value='';$('cat').value='';archiveStatus('Archivio sbloccato · versione '+a.version+' · '+data.length+' autorità');render()}
 const ID_DB='segmobile-v21-identity-demo',ID_STORE='keys',encoder=new TextEncoder(),decoder=new TextDecoder();
