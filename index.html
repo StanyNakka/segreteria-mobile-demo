@@ -191,8 +191,29 @@ if (x.foto !== undefined && x.foto !== null && x.foto !== '') {
     };
 }
 
-function activateArchive(a){data=a.autorita;archiveVersion=a.version;selected=null;$('detail').style.display='none';$('q').value='';$('cat').value='';archiveStatus('Archivio sbloccato · versione '+a.version+' · '+data.length+' autorità');render()}
+function activateArchive(a) {
 
+    // PASSO 112C - Verifica preventiva dell'archivio.
+    const verificato = validateArchive(a);
+
+    data = verificato.autorita;
+    archiveVersion = verificato.version;
+    selected = null;
+
+    $('detail').style.display = 'none';
+    $('q').value = '';
+    $('cat').value = '';
+
+    archiveStatus(
+        'Archivio sbloccato · versione ' +
+        archiveVersion +
+        ' · ' +
+        data.length +
+        ' autorità'
+    );
+
+    render();
+}
 const ID_DB='segmobile-v21-identity-demo',ID_STORE='keys',encoder=new TextEncoder(),decoder=new TextDecoder();
 
 function openIdentityDB(){return new Promise((resolve,reject)=>{
