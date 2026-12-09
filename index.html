@@ -156,6 +156,19 @@ function validateArchive(raw) {
             throw Error('Categoria non valida.');
         }
 
+// PASSO 112B - Controllo del formato delle fotografie.
+if (x.foto !== undefined && x.foto !== null && x.foto !== '') {
+    if (
+        typeof x.foto !== 'string' ||
+        !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(x.foto)
+    ) {
+        throw Error(
+            'Formato fotografia non valido nel record ' + (i + 1)
+        );
+    }
+}
+     
+
         if (
             Object.values(x).some(
                 v => typeof v === 'object' && v !== null
