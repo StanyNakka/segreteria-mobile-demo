@@ -385,9 +385,12 @@ $('archiveImport').onclick = async () => {
             return;
         }
 
-        await saveEncryptedArchive(raw);
+       // PASSO 112E - Validazione finale prima del salvataggio.
+const archivioVerificato = validateArchive(a);
 
-        activateArchive(a);
+await saveEncryptedArchive(raw);
+
+activateArchive(archivioVerificato);
 
         archiveMessage(
             'Importazione riuscita. Archivio cifrato salvato. Data UTC: ' +
