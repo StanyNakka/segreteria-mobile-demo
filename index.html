@@ -1,84 +1,741 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Segreteria Mobile — V23.2 Demo unificata</title><style>:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#14243a;background:#edf1f6}*{box-sizing:border-box}body{margin:0}.app{max-width:680px;margin:auto;min-height:100vh;background:#f9fbfe}.top{background:#142c4c;color:white;padding:23px 20px 17px}.top h1{font-size:23px;margin:0 0 3px}.top small{color:#c3d6e8}.wrap{padding:18px}input,select{width:100%;padding:13px;border:1px solid #cbd4df;border-radius:12px;background:white;font-size:16px;color:#14243a}.search{margin-bottom:12px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.chip{border:1px solid #c4cfdb;background:white;border-radius:20px;padding:8px 13px;color:#193450;cursor:pointer}.chip.on{background:#193b64;color:white}.muted{color:#65758a;font-size:13px}.result{border:1px solid #dce3eb;border-radius:14px;background:white;margin:10px 0;padding:14px;cursor:pointer;text-align:left;width:100%}.result strong{display:block;font-size:17px}.result .job{font-size:14px;margin:5px 0}.tag{display:inline-block;background:#e8eff8;color:#284e79;border-radius:6px;padding:4px 7px;font-size:12px;margin:3px 4px 0 0}.detail{display:none;position:fixed;inset:0;background:#f8fafc;overflow:auto;z-index:2}.detail .inner{max-width:680px;margin:auto;padding:20px}.back{background:none;border:0;color:#194776;font-size:16px;padding:4px 0 20px;cursor:pointer}.panel{background:white;border:1px solid #e0e6ee;border-radius:14px;padding:16px;margin:13px 0}.panel h3{margin:0 0 12px;font-size:16px}.field{margin:9px 0}.field b{display:block;font-size:12px;color:#627187;margin-bottom:3px}.private{display:none}.reveal{width:100%;border:1px solid #c8d6e7;background:#eaf1f9;border-radius:10px;padding:12px;cursor:pointer;color:#143a61;font-size:15px}.portrait{width:112px;height:128px;border-radius:12px;background:#edf1f6;display:flex;align-items:center;justify-content:center;color:#718096;margin:0 auto 15px;overflow:hidden}.portrait img{width:100%;height:100%;object-fit:cover}.note{font-size:12px;color:#66788c;line-height:1.5}.footer{text-align:center;padding:15px;font-size:12px;color:#718096} .card-head{display:flex;align-items:flex-start;gap:16px;margin:12px 0 16px}.card-head .portrait{flex:0 0 112px;margin:0}.card-person{flex:1;min-width:0}.card-person .field{margin:0 0 12px}.card-name{font-weight:700;font-size:17px;margin:0 0 10px}.card-section{border-top:1px solid #e4e9f0;padding-top:12px;margin-top:12px}.card-section h4{margin:0 0 10px;font-size:15px}.card-protocol{font-size:15px;margin:10px 0;line-height:1.45}.card-notes{margin-top:14px;border:1px solid #e0e6ee;border-radius:12px;padding:14px}.card-notes h4{margin:0 0 8px}.card-notes p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.card-contact-grid{display:grid;grid-template-columns:1fr;gap:4px}@media(max-width:420px){.card-head{gap:10px}.card-head .portrait{flex-basis:88px;width:88px;height:110px}.pdfbtn{font-size:13px}} .pdf-actions{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}.pdfbtn{flex:1;background:#173b63;color:white;border:0;border-radius:10px;padding:12px 8px;font-size:14px;cursor:pointer}.pdfbtn.secondary{background:#e8eff8;color:#173b63}.memo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.memo-grid label,.memo-label{display:block;font-size:13px;font-weight:600;color:#44556b;margin:12px 0}.memo-grid input,.memo-label input,.memo-label textarea{margin-top:5px;width:100%;font:16px system-ui;border:1px solid #cbd4df;border-radius:10px;padding:10px;background:white;color:#14243a}.memo-label textarea{resize:vertical}.memo-head{display:flex;align-items:flex-start;gap:15px}.memo-head img{width:90px;height:110px;object-fit:contain;float:none!important;margin:0!important}.memo-head .memo-person{flex:1}.memo-head h2{border:0!important;font-size:17pt!important;margin:0 0 7px!important}.memo-date-row{display:flex;gap:25px;flex-wrap:wrap}#printSheet{display:none}@media print{body{background:white!important}.app,.detail{display:none!important}#printSheet{display:block!important;font:12pt Arial,sans-serif;color:#111;padding:14mm}#printSheet h1{font-size:20pt;margin:0 0 10pt}#printSheet h2{font-size:13pt;margin:14pt 0 6pt;border-bottom:1px solid #bbb}#printSheet .pdf-field{margin:5pt 0;white-space:pre-wrap;overflow-wrap:anywhere}#printSheet .pdf-field b{display:inline-block;min-width:145px}#printSheet img{max-width:95px;max-height:125px;object-fit:contain;float:right;margin:0 0 12px 12px}#printSheet .pdf-foot{font-size:9pt;color:#666;margin-top:20pt}} </style></head><body><main class="app"><header class="top"><h1>▣ Segreteria Mobile</h1><small>V23.2 · DEMO UNIFICATA · DATI FITTIZI</small></header><section class="wrap"><input id="q" class="search" placeholder="Cerca titolo, cognome, nome, incarico, codice…" autocomplete="off"><div class="filters" style="display:block"><select id="cat"><option value="">Tutte le categorie</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>NN</option></select></div><div class="chips"><button class="chip on" data-state="tutti">Tutti</button><button class="chip" data-state="ex">Ex</button></div><div class="panel" style="background:#e8f1fb;margin:0 0 12px"><b>Versione 23.2 — interfaccia unificata di prova</b><p class="note">Archivi cifrati per identità autorizzate. Solo dati fittizi. La chiave privata rimane nel browser.</p></div><div class="panel" id="archivePanel"><h3>Archivio cifrato e consultazione</h3><div id="archiveStatus" class="muted" role="status">Archivio dimostrativo incorporato · 2 autorità</div><p id="identityStatus" class="note">Verifica identità in corso…</p><label class="memo-label">Nome del dispositivo<input id="deviceLabel" placeholder="Segreteria TEST"></label><div class="pdf-actions"><button class="pdfbtn secondary" id="identityCheck">Verifica identità</button><button class="pdfbtn secondary" id="identityGenerate">Genera identità (solo nuovo dispositivo)</button><button class="pdfbtn secondary" id="identityExport">Scarica richiesta registrazione</button></div><p class="note">Genera un'identità soltanto se il browser non ne possiede già una. L'amministratore deve autorizzare la richiesta nel registro V20.</p><label class="memo-label">Archivio cifrato per dispositivo (.json)<input type="file" id="archiveFile" accept=".json,application/json"></label><div class="pdf-actions"><button id="archiveImport" class="pdfbtn">Verifica e importa</button><button id="archiveUnlock" class="pdfbtn secondary">Sblocca archivio salvato</button><button id="archiveReset" class="pdfbtn secondary">Ripristina demo</button></div><div id="archiveMessage" class="note" role="status"></div><div class="panel" style="background:#eef5ff"><h3>Prova tecnica facoltativa</h3><p class="note">Un solo clic: crea, se necessario, una nuova identità di prova separata dalla V20, cifra tre autorità fittizie per questa identità e le decifra. Non usa il registro amministrativo: è soltanto un test tecnico locale.</p><button id="selfTest" class="pdfbtn">Esegui prova automatica</button><p id="selfTestStatus" class="note" role="status">Pronto per la prova.</p></div></div><div class="panel" id="registryPanel"><h3>Registro dispositivi firmato</h3><p class="note">Accetta soltanto il registro V22 firmato dall’amministratore di collaudo. La firma viene verificata prima di mostrare le autorizzazioni.</p><label class="memo-label">Registro dispositivi V22 firmato (.json)<input type="file" id="registryFile" accept=".json,application/json"></label><button id="registryCheck" class="pdfbtn" type="button">Verifica registro</button><p id="registryStatus" class="note" role="status">Nessun registro verificato.</p><div id="registryResults" class="note"></div></div><div class="panel" id="exportPanel"><h3>Creazione archivio cifrato</h3><p class="note">Crea un archivio cifrato con tre autorità <b>esclusivamente fittizie</b>, destinato alle chiavi pubbliche dei dispositivi autorizzati nel registro V22 firmato. Il registro non viene modificato. La V22.1 verifica obbligatoriamente la firma digitale del registro prima di cifrare. Il nuovo archivio di prova usa il formato interno dimostrativo V20, riconosciuto anche dalla V21.</p><button id="exportEncrypted" class="pdfbtn" type="button">Crea archivio cifrato di prova</button><p id="exportStatus" class="note" role="status">Seleziona prima il registro V22 firmato nella sezione precedente.</p></div><div id="count" class="muted"></div><div id="results"></div><div class="footer">DEMO con dati inventati. Puoi usarla per provare la condivisione su Android.</div></section></main><section class="detail" id="detail"><div class="inner"><button class="back" id="back">← Torna ai risultati</button><h2 id="name"></h2><div id="tags"></div><div class="pdf-actions"><button id="pdfShort" class="pdfbtn">Memo Comandante</button><button id="pdfSummary" class="pdfbtn secondary">Scheda sintetica</button><button id="pdfFull" class="pdfbtn secondary">Scheda completa</button></div><div class="panel" id="memoPanel" style="display:none"><h3>Memo per il Comandante</h3><p class="muted">I campi seguenti sono temporanei: non modificano il database.</p><div class="memo-grid"><label>Data del contatto<input id="memoDate" type="date"></label><label>Ora del contatto<input id="memoTime" type="time"></label></div><label class="memo-label">Note / comunicazione<textarea id="memoNotes" rows="4" placeholder="Motivo del contatto, messaggio, richiesta…"></textarea></label><label class="memo-label">Telefono / cellulare / email del chiamante<input id="memoContact" type="text" placeholder="Recapito comunicato dal chiamante"></label><div class="pdf-actions"><button id="memoPrint" class="pdfbtn">Invia / Condividi</button><button id="memoCancel" class="pdfbtn secondary">Annulla</button></div></div><div class="panel" id="summaryPanel" style="display:none"><h3>Scheda sintetica</h3><div id="summaryBody"></div><div class="pdf-actions"><button id="summaryShare" class="pdfbtn">Invia / Condividi</button><button id="summaryCancel" class="pdfbtn secondary">Annulla</button></div></div><div class="panel" id="fullPanel" style="display:none"><h3>Scheda completa</h3><div id="fullBody"></div><div class="pdf-actions"><button id="fullShare" class="pdfbtn">Invia / Condividi</button><button id="fullCancel" class="pdfbtn secondary">Annulla</button></div></div><div class="panel" id="generalInfoPanel"><div id="portrait" class="portrait"></div><h3>Informazioni autorità</h3><div id="institutional"></div></div><div class="panel" id="generalNotesPanel"><h3>Note</h3><div id="notes"></div></div><div class="panel" id="contactsPanel"><h3>Contatti</h3><p class="muted">Questi dati vengono mostrati soltanto su richiesta.</p><button id="reveal" class="reveal">Mostra contatti</button><div class="private" id="private"></div></div><p class="note">DEMO: nomi, incarichi, recapiti e fotografia sono fittizi. Nessun dato del database originale è incluso.</p></div></section><section id="printSheet" aria-hidden="true"></section><script>
+<!doctype html>
+<html lang="it">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Segreteria Mobile — V23.2 Demo unificata
+  </title>
+  <style>
+:root {
+    font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+    color:#14243a;
+    background:#edf1f6
+}
+* {
+    box-sizing:border-box
+}
+body {
+    margin:0
+}
+.app {
+    max-width:680px;
+    margin:auto;
+    min-height:100vh;
+    background:#f9fbfe
+}
+.top {
+    background:#142c4c;
+    color:white;
+    padding:23px 20px 17px
+}
+.top h1 {
+    font-size:23px;
+    margin:0 0 3px
+}
+.top small {
+    color:#c3d6e8
+}
+.wrap {
+    padding:18px
+}
+input,select {
+    width:100%;
+    padding:13px;
+    border:1px solid #cbd4df;
+    border-radius:12px;
+    background:white;
+    font-size:16px;
+    color:#14243a
+}
+.search {
+    margin-bottom:12px
+}
+.filters {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:12px
+}
+.chips {
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin:12px 0
+}
+.chip {
+    border:1px solid #c4cfdb;
+    background:white;
+    border-radius:20px;
+    padding:8px 13px;
+    color:#193450;
+    cursor:pointer
+}
+.chip.on {
+    background:#193b64;
+    color:white
+}
+.muted {
+    color:#65758a;
+    font-size:13px
+}
+.result {
+    border:1px solid #dce3eb;
+    border-radius:14px;
+    background:white;
+    margin:10px 0;
+    padding:14px;
+    cursor:pointer;
+    text-align:left;
+    width:100%
+}
+.result strong {
+    display:block;
+    font-size:17px
+}
+.result .job {
+    font-size:14px;
+    margin:5px 0
+}
+.tag {
+    display:inline-block;
+    background:#e8eff8;
+    color:#284e79;
+    border-radius:6px;
+    padding:4px 7px;
+    font-size:12px;
+    margin:3px 4px 0 0
+}
+.detail {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#f8fafc;
+    overflow:auto;
+    z-index:2
+}
+.detail .inner {
+    max-width:680px;
+    margin:auto;
+    padding:20px
+}
+.back {
+    background:none;
+    border:0;
+    color:#194776;
+    font-size:16px;
+    padding:4px 0 20px;
+    cursor:pointer
+}
+.panel {
+    background:white;
+    border:1px solid #e0e6ee;
+    border-radius:14px;
+    padding:16px;
+    margin:13px 0
+}
+.panel h3 {
+    margin:0 0 12px;
+    font-size:16px
+}
+.field {
+    margin:9px 0
+}
+.field b {
+    display:block;
+    font-size:12px;
+    color:#627187;
+    margin-bottom:3px
+}
+.private {
+    display:none
+}
+.reveal {
+    width:100%;
+    border:1px solid #c8d6e7;
+    background:#eaf1f9;
+    border-radius:10px;
+    padding:12px;
+    cursor:pointer;
+    color:#143a61;
+    font-size:15px
+}
+.portrait {
+    width:112px;
+    height:128px;
+    border-radius:12px;
+    background:#edf1f6;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#718096;
+    margin:0 auto 15px;
+    overflow:hidden
+}
+.portrait img {
+    width:100%;
+    height:100%;
+    object-fit:cover
+}
+.note {
+    font-size:12px;
+    color:#66788c;
+    line-height:1.5
+}
+.footer {
+    text-align:center;
+    padding:15px;
+    font-size:12px;
+    color:#718096
+}
+.card-head {
+    display:flex;
+    align-items:flex-start;
+    gap:16px;
+    margin:12px 0 16px
+}
+.card-head .portrait {
+    flex:0 0 112px;
+    margin:0
+}
+.card-person {
+    flex:1;
+    min-width:0
+}
+.card-person .field {
+    margin:0 0 12px
+}
+.card-name {
+    font-weight:700;
+    font-size:17px;
+    margin:0 0 10px
+}
+.card-section {
+    border-top:1px solid #e4e9f0;
+    padding-top:12px;
+    margin-top:12px
+}
+.card-section h4 {
+    margin:0 0 10px;
+    font-size:15px
+}
+.card-protocol {
+    font-size:15px;
+    margin:10px 0;
+    line-height:1.45
+}
+.card-notes {
+    margin-top:14px;
+    border:1px solid #e0e6ee;
+    border-radius:12px;
+    padding:14px
+}
+.card-notes h4 {
+    margin:0 0 8px
+}
+.card-notes p {
+    margin:0;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere
+}
+.card-contact-grid {
+    display:grid;
+    grid-template-columns:1fr;
+    gap:4px
+}
+@media(max-width:420px) {
+    .card-head {
+        gap:10px
+    }
+    .card-head .portrait {
+        flex-basis:88px;
+        width:88px;
+        height:110px
+    }
+    .pdfbtn {
+        font-size:13px
+    }
+}
+.pdf-actions {
+    display:flex;
+    gap:10px;
+    margin:12px 0;
+    flex-wrap:wrap
+}
+.pdfbtn {
+    flex:1;
+    background:#173b63;
+    color:white;
+    border:0;
+    border-radius:10px;
+    padding:12px 8px;
+    font-size:14px;
+    cursor:pointer
+}
+.pdfbtn.secondary {
+    background:#e8eff8;
+    color:#173b63
+}
+.memo-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px
+}
+.memo-grid label,.memo-label {
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    color:#44556b;
+    margin:12px 0
+}
+.memo-grid input,.memo-label input,.memo-label textarea {
+    margin-top:5px;
+    width:100%;
+    font:16px system-ui;
+    border:1px solid #cbd4df;
+    border-radius:10px;
+    padding:10px;
+    background:white;
+    color:#14243a
+}
+.memo-label textarea {
+    resize:vertical
+}
+.memo-head {
+    display:flex;
+    align-items:flex-start;
+    gap:15px
+}
+.memo-head img {
+    width:90px;
+    height:110px;
+    object-fit:contain;
+    float:none!important;
+    margin:0!important
+}
+.memo-head .memo-person {
+    flex:1
+}
+.memo-head h2 {
+    border:0!important;
+    font-size:17pt!important;
+    margin:0 0 7px!important
+}
+.memo-date-row {
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap
+}
+#printSheet {
+    display:none
+}
+@media print {
+    body {
+        background:white!important
+    }
+    .app,.detail {
+        display:none!important
+    }
+    #printSheet {
+        display:block!important;
+        font:12pt Arial,sans-serif;
+        color:#111;
+        padding:14mm
+    }
+    #printSheet h1 {
+        font-size:20pt;
+        margin:0 0 10pt
+    }
+    #printSheet h2 {
+        font-size:13pt;
+        margin:14pt 0 6pt;
+        border-bottom:1px solid #bbb
+    }
+    #printSheet .pdf-field {
+        margin:5pt 0;
+        white-space:pre-wrap;
+        overflow-wrap:anywhere
+    }
+    #printSheet .pdf-field b {
+        display:inline-block;
+        min-width:145px
+    }
+    #printSheet img {
+        max-width:95px;
+        max-height:125px;
+        object-fit:contain;
+        float:right;
+        margin:0 0 12px 12px
+    }
+    #printSheet .pdf-foot {
+        font-size:9pt;
+        color:#666;
+        margin-top:20pt
+    }
+}
+</style>
+ </head>
+ <body>
+  <main class="app">
+   <header class="top">
+    <h1>
+     ▣ Segreteria Mobile
+    </h1>
+    <small>
+     V23.2 · DEMO UNIFICATA · DATI FITTIZI
+    </small>
+   </header>
+   <section class="wrap">
+    <input autocomplete="off" class="search" id="q" placeholder="Cerca titolo, cognome, nome, incarico, codice…"/>
+    <div class="filters" style="display:block">
+     <select id="cat">
+      <option value="">
+       Tutte le categorie
+      </option>
+      <option>
+       A
+      </option>
+      <option>
+       B
+      </option>
+      <option>
+       C
+      </option>
+      <option>
+       D
+      </option>
+      <option>
+       E
+      </option>
+      <option>
+       NN
+      </option>
+     </select>
+    </div>
+    <div class="chips">
+     <button class="chip on" data-state="tutti">
+      Tutti
+     </button>
+     <button class="chip" data-state="ex">
+      Ex
+     </button>
+    </div>
+    <div class="panel" style="background:#e8f1fb;margin:0 0 12px">
+     <b>
+      Versione 23.2 — interfaccia unificata di prova
+     </b>
+     <p class="note">
+      Archivi cifrati per identità autorizzate. Solo dati fittizi. La chiave privata rimane nel browser.
+     </p>
+    </div>
+    <div class="panel" id="archivePanel">
+     <h3>
+      Archivio cifrato e consultazione
+     </h3>
+     <div class="muted" id="archiveStatus" role="status">
+      Archivio dimostrativo incorporato · 2 autorità
+     </div>
+     <p class="note" id="identityStatus">
+      Verifica identità in corso…
+     </p>
+     <label class="memo-label">
+      Nome del dispositivo
+      <input id="deviceLabel" placeholder="Segreteria TEST"/>
+     </label>
+     <div class="pdf-actions">
+      <button class="pdfbtn secondary" id="identityCheck">
+       Verifica identità
+      </button>
+      <button class="pdfbtn secondary" id="identityGenerate">
+       Genera identità (solo nuovo dispositivo)
+      </button>
+      <button class="pdfbtn secondary" id="identityExport">
+       Scarica richiesta registrazione
+      </button>
+     </div>
+     <p class="note">
+      Genera un'identità soltanto se il browser non ne possiede già una. L'amministratore deve autorizzare la richiesta nel registro V20.
+     </p>
+     <label class="memo-label">
+      Archivio cifrato per dispositivo (.json)
+      <input accept=".json,application/json" id="archiveFile" type="file"/>
+     </label>
+     <div class="pdf-actions">
+      <button class="pdfbtn" id="archiveImport">
+       Verifica e importa
+      </button>
+      <button class="pdfbtn secondary" id="archiveUnlock">
+       Sblocca archivio salvato
+      </button>
+      <button class="pdfbtn secondary" id="archiveReset">
+       Ripristina demo
+      </button>
+     </div>
+     <div class="note" id="archiveMessage" role="status">
+     </div>
+     <div class="panel" style="background:#eef5ff">
+      <h3>
+       Prova tecnica facoltativa
+      </h3>
+      <p class="note">
+       Un solo clic: crea, se necessario, una nuova identità di prova separata dalla V20, cifra tre autorità fittizie per questa identità e le decifra. Non usa il registro amministrativo: è soltanto un test tecnico locale.
+      </p>
+      <button class="pdfbtn" id="selfTest">
+       Esegui prova automatica
+      </button>
+      <p class="note" id="selfTestStatus" role="status">
+       Pronto per la prova.
+      </p>
+     </div>
+    </div>
+    <div class="panel" id="registryPanel">
+     <h3>
+      Registro dispositivi firmato
+     </h3>
+     <p class="note">
+      Accetta soltanto il registro V22 firmato dall’amministratore di collaudo. La firma viene verificata prima di mostrare le autorizzazioni.
+     </p>
+     <label class="memo-label">
+      Registro dispositivi V22 firmato (.json)
+      <input accept=".json,application/json" id="registryFile" type="file"/>
+     </label>
+     <button class="pdfbtn" id="registryCheck" type="button">
+      Verifica registro
+     </button>
+     <p class="note" id="registryStatus" role="status">
+      Nessun registro verificato.
+     </p>
+     <div class="note" id="registryResults">
+     </div>
+    </div>
+    <div class="panel" id="exportPanel">
+     <h3>
+      Creazione archivio cifrato
+     </h3>
+     <p class="note">
+      Crea un archivio cifrato con tre autorità
+      <b>
+       esclusivamente fittizie
+      </b>
+      , destinato alle chiavi pubbliche dei dispositivi autorizzati nel registro V22 firmato. Il registro non viene modificato. La V22.1 verifica obbligatoriamente la firma digitale del registro prima di cifrare. Il nuovo archivio di prova usa il formato interno dimostrativo V20, riconosciuto anche dalla V21.
+     </p>
+     <button class="pdfbtn" id="exportEncrypted" type="button">
+      Crea archivio cifrato di prova
+     </button>
+     <p class="note" id="exportStatus" role="status">
+      Seleziona prima il registro V22 firmato nella sezione precedente.
+     </p>
+    </div>
+    <div class="muted" id="count">
+    </div>
+    <div id="results">
+    </div>
+    <div class="footer">
+     DEMO con dati inventati. Puoi usarla per provare la condivisione su Android.
+    </div>
+   </section>
+  </main>
+  <section class="detail" id="detail">
+   <div class="inner">
+    <button class="back" id="back">
+     ← Torna ai risultati
+    </button>
+    <h2 id="name">
+    </h2>
+    <div id="tags">
+    </div>
+    <div class="pdf-actions">
+     <button class="pdfbtn" id="pdfShort">
+      Memo Comandante
+     </button>
+     <button class="pdfbtn secondary" id="pdfSummary">
+      Scheda sintetica
+     </button>
+     <button class="pdfbtn secondary" id="pdfFull">
+      Scheda completa
+     </button>
+    </div>
+    <div class="panel" id="memoPanel" style="display:none">
+     <h3>
+      Memo per il Comandante
+     </h3>
+     <p class="muted">
+      I campi seguenti sono temporanei: non modificano il database.
+     </p>
+     <div class="memo-grid">
+      <label>
+       Data del contatto
+       <input id="memoDate" type="date"/>
+      </label>
+      <label>
+       Ora del contatto
+       <input id="memoTime" type="time"/>
+      </label>
+     </div>
+     <label class="memo-label">
+      Note / comunicazione
+      <textarea id="memoNotes" placeholder="Motivo del contatto, messaggio, richiesta…" rows="4"></textarea>
+     </label>
+     <label class="memo-label">
+      Telefono / cellulare / email del chiamante
+      <input id="memoContact" placeholder="Recapito comunicato dal chiamante" type="text"/>
+     </label>
+     <div class="pdf-actions">
+      <button class="pdfbtn" id="memoPrint">
+       Invia / Condividi
+      </button>
+      <button class="pdfbtn secondary" id="memoCancel">
+       Annulla
+      </button>
+     </div>
+    </div>
+    <div class="panel" id="summaryPanel" style="display:none">
+     <h3>
+      Scheda sintetica
+     </h3>
+     <div id="summaryBody">
+     </div>
+     <div class="pdf-actions">
+      <button class="pdfbtn" id="summaryShare">
+       Invia / Condividi
+      </button>
+      <button class="pdfbtn secondary" id="summaryCancel">
+       Annulla
+      </button>
+     </div>
+    </div>
+    <div class="panel" id="fullPanel" style="display:none">
+     <h3>
+      Scheda completa
+     </h3>
+     <div id="fullBody">
+     </div>
+     <div class="pdf-actions">
+      <button class="pdfbtn" id="fullShare">
+       Invia / Condividi
+      </button>
+      <button class="pdfbtn secondary" id="fullCancel">
+       Annulla
+      </button>
+     </div>
+    </div>
+    <div class="panel" id="generalInfoPanel">
+     <div class="portrait" id="portrait">
+     </div>
+     <h3>
+      Informazioni autorità
+     </h3>
+     <div id="institutional">
+     </div>
+    </div>
+    <div class="panel" id="generalNotesPanel">
+     <h3>
+      Note
+     </h3>
+     <div id="notes">
+     </div>
+    </div>
+    <div class="panel" id="contactsPanel">
+     <h3>
+      Contatti
+     </h3>
+     <p class="muted">
+      Questi dati vengono mostrati soltanto su richiesta.
+     </p>
+     <button class="reveal" id="reveal">
+      Mostra contatti
+     </button>
+     <div class="private" id="private">
+     </div>
+    </div>
+    <p class="note">
+     DEMO: nomi, incarichi, recapiti e fotografia sono fittizi. Nessun dato del database originale è incluso.
+    </p>
+   </div>
+  </section>
+  <section aria-hidden="true" id="printSheet">
+  </section>
+  <script>
 // Dati interamente fittizi per il collaudo Android.
-let data=[{"id":"TEST01","cognome":"ESEMPIO","nome":"Andrea","incarico":"Responsabile di un ufficio immaginario con un incarico volutamente lungo, predisposto per verificare l'andata a capo del testo nelle immagini verticali destinate allo smartphone.","categoria":"A","codice":"A8","ex":false,"nascita":"01/01/1980","exp":"Questa è una nota dimostrativa, senza riferimenti a persone reali. Il testo è volutamente lungo per verificare che la scheda si adatti alla larghezza dello schermo e mantenga leggibili tutte le informazioni anche quando si estende su numerose righe.","foto":"Foto_Invitati/demo.svg","telefono":"000 0000000","cellulare1":"000 1111111","email":"esempio@invalid.example","altraEmail":"altra@invalid.example","pec":"pec@invalid.example","referente":"Persona di esempio","telefonoReferente":"000 2222222","cellulareReferente":"000 3333333","emailReferente":"referente@invalid.example","cellulare2":"000 4444444","indirizzo":"Via Esempio 1 — Città immaginaria","residenza":"Indirizzo dimostrativo","titolo":"Dott."},{"id":"TEST02","cognome":"PROVA","nome":"Giulia","incarico":"Direttrice di un servizio dimostrativo","categoria":"C","codice":"C38","ex":false,"nascita":"01/01/1980","exp":"","foto":"Foto_Invitati/demo.svg","telefono":"","cellulare1":"","email":"","altraEmail":"","pec":"","referente":"","telefonoReferente":"","cellulareReferente":"","emailReferente":"","cellulare2":"","indirizzo":"","residenza":"","titolo":"Dott.ssa"}];
-let state='tutti';let selected=null;
-const $=id=>document.getElementById(id);
-const demoData=JSON.parse(JSON.stringify(data));
-const ARCHIVE_KEY='segreteriaMobileDemoV21DeviceEnvelope';
- // PASSO 76B - Archivio cifrato in IndexedDB.
+let data = [{ "id": "TEST01", "cognome": "ESEMPIO", "nome": "Andrea", "incarico": "Responsabile di un ufficio immaginario con un incarico volutamente lungo, predisposto per verificare l'andata a capo del testo nelle immagini verticali destinate allo smartphone.", "categoria": "A", "codice": "A8", "ex": false, "nascita": "01/01/1980", "exp": "Questa è una nota dimostrativa, senza riferimenti a persone reali. Il testo è volutamente lungo per verificare che la scheda si adatti alla larghezza dello schermo e mantenga leggibili tutte le informazioni anche quando si estende su numerose righe.", "foto": "Foto_Invitati/demo.svg", "telefono": "000 0000000", "cellulare1": "000 1111111", "email": "esempio@invalid.example", "altraEmail": "altra@invalid.example", "pec": "pec@invalid.example", "referente": "Persona di esempio", "telefonoReferente": "000 2222222", "cellulareReferente": "000 3333333", "emailReferente": "referente@invalid.example", "cellulare2": "000 4444444", "indirizzo": "Via Esempio 1 — Città immaginaria", "residenza": "Indirizzo dimostrativo", "titolo": "Dott." }, { "id": "TEST02", "cognome": "PROVA", "nome": "Giulia", "incarico": "Direttrice di un servizio dimostrativo", "categoria": "C", "codice": "C38", "ex": false, "nascita": "01/01/1980", "exp": "", "foto": "Foto_Invitati/demo.svg", "telefono": "", "cellulare1": "", "email": "", "altraEmail": "", "pec": "", "referente": "", "telefonoReferente": "", "cellulareReferente": "", "emailReferente": "", "cellulare2": "", "indirizzo": "", "residenza": "", "titolo": "Dott.ssa" }];
+let state = 'tutti'; let selected = null;
+const $ = id => document.getElementById(id);
+const demoData = JSON.parse(JSON.stringify(data));
+const ARCHIVE_KEY = 'segreteriaMobileDemoV21DeviceEnvelope';
+// PASSO 76B - Archivio cifrato in IndexedDB.
 // Database separato da quello delle identità crittografiche.
- 
+
 
 const ARCHIVE_DB = 'segmobile-v23-archive';
 const ARCHIVE_STORE = 'encryptedArchives';
 
 function openArchiveDB() {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open(ARCHIVE_DB, 1);
+    return new Promise((resolve, reject) => {
+        const req = indexedDB.open(ARCHIVE_DB, 1);
 
-    req.onupgradeneeded = () => {
-      const db = req.result;
-      if (!db.objectStoreNames.contains(ARCHIVE_STORE)) {
-        db.createObjectStore(ARCHIVE_STORE);
-      }
-    };
+        req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(ARCHIVE_STORE)) {
+                db.createObjectStore(ARCHIVE_STORE);
+            }
+        };
 
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-    req.onblocked = () =>
-      reject(new Error('Archivio IndexedDB bloccato.'));
-  });
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+        req.onblocked = () =>
+            reject(new Error('Archivio IndexedDB bloccato.'));
+    });
 }
 
 async function saveEncryptedArchive(envelope) {
-  const db = await openArchiveDB();
+    const db = await openArchiveDB();
 
-  try {
-    await new Promise((resolve, reject) => {
-      const tx = db.transaction(ARCHIVE_STORE, 'readwrite');
+    try {
+        await new Promise((resolve, reject) => {
+            const tx = db.transaction(ARCHIVE_STORE, 'readwrite');
 
-      tx.objectStore(ARCHIVE_STORE).put(envelope, 'current');
+            tx.objectStore(ARCHIVE_STORE).put(envelope, 'current');
 
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-      tx.onabort = () =>
-        reject(tx.error || new Error('Salvataggio interrotto.'));
-    });
-  } finally {
-    db.close();
-  }
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+            tx.onabort = () =>
+                reject(tx.error || new Error('Salvataggio interrotto.'));
+        });
+    } finally {
+        db.close();
+    }
 }
 
 async function readEncryptedArchive() {
-  const db = await openArchiveDB();
+    const db = await openArchiveDB();
 
-  try {
-    return await new Promise((resolve, reject) => {
-      const tx = db.transaction(ARCHIVE_STORE, 'readonly');
-      const req = tx.objectStore(ARCHIVE_STORE).get('current');
+    try {
+        return await new Promise((resolve, reject) => {
+            const tx = db.transaction(ARCHIVE_STORE, 'readonly');
+            const req = tx.objectStore(ARCHIVE_STORE).get('current');
 
-      req.onsuccess = () => resolve(req.result || null);
-      req.onerror = () => reject(req.error);
-    });
-  } finally {
-    db.close();
-  }
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+        });
+    } finally {
+        db.close();
+    }
 }
 async function deleteEncryptedArchive() {
-  const db = await openArchiveDB();
-  try {
-    await new Promise((resolve, reject) => {
-      const tx = db.transaction(ARCHIVE_STORE, 'readwrite');
-      tx.objectStore(ARCHIVE_STORE).delete('current');
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-      tx.onabort = () => reject(tx.error || new Error('Cancellazione interrotta.'));
-    });
-  } finally { db.close(); }
+    const db = await openArchiveDB();
+    try {
+        await new Promise((resolve, reject) => {
+            const tx = db.transaction(ARCHIVE_STORE, 'readwrite');
+            tx.objectStore(ARCHIVE_STORE).delete('current');
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+            tx.onabort = () => reject(tx.error || new Error('Cancellazione interrotta.'));
+        });
+    } finally { db.close(); }
 }
-let archiveVersion=0;
-function archiveStatus(message){$('archiveStatus').textContent=message}
-function archiveMessage(message){$('archiveMessage').textContent=message}
+let archiveVersion = 0;
+function archiveStatus(message) { $('archiveStatus').textContent = message }
+function archiveMessage(message) { $('archiveMessage').textContent = message }
 
 function validateArchive(raw) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
@@ -122,8 +779,8 @@ function validateArchive(raw) {
             !(
                 (typeof id === 'string' && id.trim() !== '') ||
                 (typeof id === 'number' &&
-                 Number.isSafeInteger(id) &&
-                 id >= 0)
+                    Number.isSafeInteger(id) &&
+                    id >= 0)
             )
         ) {
             throw Error(
@@ -157,18 +814,18 @@ function validateArchive(raw) {
             throw Error('Categoria non valida.');
         }
 
-// PASSO 112B - Controllo del formato delle fotografie.
-if (x.foto !== undefined && x.foto !== null && x.foto !== '') {
-    if (
-        typeof x.foto !== 'string' ||
-        !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(x.foto)
-    ) {
-        throw Error(
-            'Formato fotografia non valido nel record ' + (i + 1)
-        );
-    }
-}
-     
+        // PASSO 112B - Controllo del formato delle fotografie.
+        if (x.foto !== undefined && x.foto !== null && x.foto !== '') {
+            if (
+                typeof x.foto !== 'string' ||
+                !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(x.foto)
+            ) {
+                throw Error(
+                    'Formato fotografia non valido nel record ' + (i + 1)
+                );
+            }
+        }
+
 
         if (
             Object.values(x).some(
@@ -214,62 +871,64 @@ function activateArchive(a) {
 
     render();
 }
-const ID_DB='segmobile-v21-identity-demo',ID_STORE='keys',encoder=new TextEncoder(),decoder=new TextDecoder();
+const ID_DB = 'segmobile-v21-identity-demo', ID_STORE = 'keys', encoder = new TextEncoder(), decoder = new TextDecoder();
 
-function openIdentityDB(){return new Promise((resolve,reject)=>{
- const req=indexedDB.open(ID_DB);
- req.onerror=()=>reject(req.error);
- req.onblocked=()=>reject(new Error('Database bloccato da un’altra scheda. Chiudi le altre schede della demo e riprova.'));
- req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(ID_STORE))req.result.createObjectStore(ID_STORE)};
- req.onsuccess=()=>{
-  const db=req.result;
-  if(db.objectStoreNames.contains(ID_STORE)){resolve(db);return}
-  const nextVersion=db.version+1;db.close();
-  const upgrade=indexedDB.open(ID_DB,nextVersion);
-  upgrade.onupgradeneeded=()=>{if(!upgrade.result.objectStoreNames.contains(ID_STORE))upgrade.result.createObjectStore(ID_STORE)};
-  upgrade.onerror=()=>reject(upgrade.error);
-  upgrade.onblocked=()=>reject(new Error('Aggiornamento database bloccato. Chiudi le altre schede della demo e riprova.'));
-  upgrade.onsuccess=()=>resolve(upgrade.result);
- };
-})}
+function openIdentityDB() {    
+return new Promise((resolve, reject) => {
+        const req = indexedDB.open(ID_DB);
+        req.onerror = () => reject(req.error);
+        req.onblocked = () => reject(new Error('Database bloccato da un’altra scheda. Chiudi le altre schede della demo e riprova.'));
+        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(ID_STORE)) req.result.createObjectStore(ID_STORE) };
+        req.onsuccess = () => {
+            const db = req.result;
+            if (db.objectStoreNames.contains(ID_STORE)) { resolve(db); return }
+            const nextVersion = db.version + 1; db.close();
+            const upgrade = indexedDB.open(ID_DB, nextVersion);
+            upgrade.onupgradeneeded = () => { if (!upgrade.result.objectStoreNames.contains(ID_STORE)) upgrade.result.createObjectStore(ID_STORE) };
+            upgrade.onerror = () => reject(upgrade.error);
+            upgrade.onblocked = () => reject(new Error('Aggiornamento database bloccato. Chiudi le altre schede della demo e riprova.'));
+            upgrade.onsuccess = () => resolve(upgrade.result);
+        };
+    })
+}
 
-async function readIdentityFromDB(name){return new Promise((resolve,reject)=>{const req=indexedDB.open(name);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result;if(!db.objectStoreNames.contains(ID_STORE)){db.close();resolve(null);return;}const tx=db.transaction(ID_STORE,'readonly');const q=tx.objectStore(ID_STORE).get('identity');q.onsuccess=()=>resolve(q.result||null);q.onerror=()=>reject(q.error);tx.oncomplete=()=>db.close();}})}
+async function readIdentityFromDB(name) { return new Promise((resolve, reject) => { const req = indexedDB.open(name); req.onerror = () => reject(req.error); req.onsuccess = () => { const db = req.result; if (!db.objectStoreNames.contains(ID_STORE)) { db.close(); resolve(null); return; } const tx = db.transaction(ID_STORE, 'readonly'); const q = tx.objectStore(ID_STORE).get('identity'); q.onsuccess = () => resolve(q.result || null); q.onerror = () => reject(q.error); tx.oncomplete = () => db.close(); } }) }
 
-async function readIdentity(){return (await readIdentityFromDB('segmobile-v20-identity-demo')) || (await readIdentityFromDB(ID_DB));}
+async function readIdentity() { return (await readIdentityFromDB('segmobile-v20-identity-demo')) || (await readIdentityFromDB(ID_DB)); }
 
-async function saveIdentity(rec){const db=await openIdentityDB();return new Promise((resolve,reject)=>{const t=db.transaction(ID_STORE,'readwrite');t.objectStore(ID_STORE).put(rec,'identity');t.oncomplete=()=>{db.close();resolve()};t.onerror=()=>reject(t.error)})}
+async function saveIdentity(rec) { const db = await openIdentityDB(); return new Promise((resolve, reject) => { const t = db.transaction(ID_STORE, 'readwrite'); t.objectStore(ID_STORE).put(rec, 'identity'); t.oncomplete = () => { db.close(); resolve() }; t.onerror = () => reject(t.error) }) }
 
-function hex(buffer){return [...new Uint8Array(buffer)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function hex(buffer) { return [...new Uint8Array(buffer)].map(b => b.toString(16).padStart(2, '0')).join('') }
 
-async function identityPayload(rec){const j=await crypto.subtle.exportKey('jwk',rec.publicKey);const canonical=JSON.stringify({crv:j.crv,kty:j.kty,x:j.x,y:j.y});const fingerprint=hex(await crypto.subtle.digest('SHA-256',encoder.encode(canonical)));return {schema:'segmobile-device-registration-v1',label:rec.label,createdAt:rec.createdAt,fingerprint,publicKey:{kty:j.kty,crv:j.crv,x:j.x,y:j.y,ext:true,key_ops:[]}}}
+async function identityPayload(rec) { const j = await crypto.subtle.exportKey('jwk', rec.publicKey); const canonical = JSON.stringify({ crv: j.crv, kty: j.kty, x: j.x, y: j.y }); const fingerprint = hex(await crypto.subtle.digest('SHA-256', encoder.encode(canonical))); return { schema: 'segmobile-device-registration-v1', label: rec.label, createdAt: rec.createdAt, fingerprint, publicKey: { kty: j.kty, crv: j.crv, x: j.x, y: j.y, ext: true, key_ops: [] } } }
 
-function downloadJSON(obj,name){const u=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+function downloadJSON(obj, name) { const u = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' })); const a = document.createElement('a'); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1500) }
 
-async function checkIdentity(){if(!window.isSecureContext||!crypto?.subtle)throw Error('Richiesto contesto sicuro (HTTPS o localhost).');const rec=await readIdentity();$('identityStatus').textContent=rec?'Identità trovata (V20/V21): '+rec.label+' · '+(await identityPayload(rec)).fingerprint.slice(0,20)+'…':'Nessuna identità presente in questo profilo.';return rec}
+async function checkIdentity() { if (!window.isSecureContext || !crypto?.subtle) throw Error('Richiesto contesto sicuro (HTTPS o localhost).'); const rec = await readIdentity(); $('identityStatus').textContent = rec ? 'Identità trovata (V20/V21): ' + rec.label + ' · ' + (await identityPayload(rec)).fingerprint.slice(0, 20) + '…' : 'Nessuna identità presente in questo profilo.'; return rec }
 
-$('identityCheck').onclick=()=>checkIdentity().catch(e=>$('identityStatus').textContent='Errore: '+e.message);
+$('identityCheck').onclick = () => checkIdentity().catch(e => $('identityStatus').textContent = 'Errore: ' + e.message);
 
-$('identityGenerate').onclick=async()=>{try{if(await readIdentity())throw Error('Identità già presente (V20 o V21). Non generare nuove chiavi.');if(!confirm('Generare una nuova identità di prova?'))return;const pair=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveBits']);await saveIdentity({privateKey:pair.privateKey,publicKey:pair.publicKey,label:$('deviceLabel').value.trim()||'Dispositivo TEST',createdAt:new Date().toISOString()});await checkIdentity()}catch(e){$('identityStatus').textContent='Errore: '+e.message}};
+$('identityGenerate').onclick = async () => { try { if (await readIdentity()) throw Error('Identità già presente (V20 o V21). Non generare nuove chiavi.'); if (!confirm('Generare una nuova identità di prova?')) return; const pair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']); await saveIdentity({ privateKey: pair.privateKey, publicKey: pair.publicKey, label: $('deviceLabel').value.trim() || 'Dispositivo TEST', createdAt: new Date().toISOString() }); await checkIdentity() } catch (e) { $('identityStatus').textContent = 'Errore: ' + e.message } };
 
-$('identityExport').onclick=async()=>{try{const rec=await readIdentity();if(!rec)throw Error('Nessuna identità presente');downloadJSON(await identityPayload(rec),'Registrazione_Dispositivo_V21.json')}catch(e){$('identityStatus').textContent='Errore: '+e.message}};
+$('identityExport').onclick = async () => { try { const rec = await readIdentity(); if (!rec) throw Error('Nessuna identità presente'); downloadJSON(await identityPayload(rec), 'Registrazione_Dispositivo_V21.json') } catch (e) { $('identityStatus').textContent = 'Errore: ' + e.message } };
 
-function ub64(s){if(typeof s!=='string'||!/^[A-Za-z0-9_-]+$/.test(s))throw Error('Base64 non valido');const a=atob(s.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(a,c=>c.charCodeAt(0))}
+function ub64(s) { if (typeof s !== 'string' || !/^[A-Za-z0-9_-]+$/.test(s)) throw Error('Base64 non valido'); const a = atob(s.replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(a, c => c.charCodeAt(0)) }
 
-async function unwrapKey(shared,salt){const ikm=await crypto.subtle.importKey('raw',shared,'HKDF',false,['deriveKey']);return crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt,info:encoder.encode('SegMobile-V20-wrap-v1')},ikm,{name:'AES-GCM',length:256},false,['decrypt'])}
+async function unwrapKey(shared, salt) { const ikm = await crypto.subtle.importKey('raw', shared, 'HKDF', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt, info: encoder.encode('SegMobile-V20-wrap-v1') }, ikm, { name: 'AES-GCM', length: 256 }, false, ['decrypt']) }
 
-async function decryptEnvelope(env){const rec=await readIdentity();if(!rec)throw Error('Identità privata non disponibile in questo profilo');if(env?.schema!=='segmobile-device-envelope-v1'||!Array.isArray(env.recipients))throw Error('Formato archivio cifrato non valido');const fp=(await identityPayload(rec)).fingerprint;const r=env.recipients.find(x=>x.fingerprint===fp);if(!r)throw Error('Questo dispositivo non è fra i destinatari autorizzati dell’archivio');const eph=await crypto.subtle.importKey('jwk',r.ephemeralPublicKey,{name:'ECDH',namedCurve:'P-256'},false,[]);const shared=await crypto.subtle.deriveBits({name:'ECDH',public:eph},rec.privateKey,256);const wk=await unwrapKey(shared,ub64(r.salt));const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(r.iv)},wk,ub64(r.wrappedKey));const aes=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(env.iv)},aes,ub64(env.ciphertext));const content=JSON.parse(decoder.decode(plain));if(content.schema==='segmobile-demo-archive-v1'&&Array.isArray(content.authorities)){return validateArchive({schema:'segreteria-mobile-v1',version:1,autorita:content.authorities.map((a,i)=>{const name=a.name||'';const parts=name.trim().split(/\s+/);return {id:'DEMO'+i,cognome:parts.slice(-2,-1)[0]||'PROVA',nome:parts.at(-1)||'Test',titolo:parts.slice(0,-2).join(' '),incarico:a.role||'Incarico fittizio',categoria:'A',codice:'A'+(i+1),ex:false}})})}return validateArchive(content)}
+async function decryptEnvelope(env) { const rec = await readIdentity(); if (!rec) throw Error('Identità privata non disponibile in questo profilo'); if (env?.schema !== 'segmobile-device-envelope-v1' || !Array.isArray(env.recipients)) throw Error('Formato archivio cifrato non valido'); const fp = (await identityPayload(rec)).fingerprint; const r = env.recipients.find(x => x.fingerprint === fp); if (!r) throw Error('Questo dispositivo non è fra i destinatari autorizzati dell’archivio'); const eph = await crypto.subtle.importKey('jwk', r.ephemeralPublicKey, { name: 'ECDH', namedCurve: 'P-256' }, false, []); const shared = await crypto.subtle.deriveBits({ name: 'ECDH', public: eph }, rec.privateKey, 256); const wk = await unwrapKey(shared, ub64(r.salt)); const raw = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub64(r.iv) }, wk, ub64(r.wrappedKey)); const aes = await crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['decrypt']); const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub64(env.iv) }, aes, ub64(env.ciphertext)); const content = JSON.parse(decoder.decode(plain)); if (content.schema === 'segmobile-demo-archive-v1' && Array.isArray(content.authorities)) { return validateArchive({ schema: 'segreteria-mobile-v1', version: 1, autorita: content.authorities.map((a, i) => { const name = a.name || ''; const parts = name.trim().split(/\s+/); return { id: 'DEMO' + i, cognome: parts.slice(-2, -1)[0] || 'PROVA', nome: parts.at(-1) || 'Test', titolo: parts.slice(0, -2).join(' '), incarico: a.role || 'Incarico fittizio', categoria: 'A', codice: 'A' + (i + 1), ex: false } }) }) } return validateArchive(content) }
 
-async function restoreArchive(){
-  try {
-    const archivio = await readEncryptedArchive();
-    const precedente = archivio ? null : localStorage.getItem(ARCHIVE_KEY);
-    if (archivio || precedente) {
-      archiveStatus('Archivio cifrato salvato · bloccato');
-      archiveMessage('Archivio presente. Premi «Sblocca archivio salvato».');
+async function restoreArchive() {
+    try {
+        const archivio = await readEncryptedArchive();
+        const precedente = archivio ? null : localStorage.getItem(ARCHIVE_KEY);
+        if (archivio || precedente) {
+            archiveStatus('Archivio cifrato salvato · bloccato');
+            archiveMessage('Archivio presente. Premi «Sblocca archivio salvato».');
+        }
+    } catch (e) {
+        archiveMessage('Controllo archivio non riuscito: ' + e.message);
     }
-  } catch (e) {
-    archiveMessage('Controllo archivio non riuscito: ' + e.message);
-  }
 }
 
 
@@ -385,12 +1044,12 @@ $('archiveImport').onclick = async () => {
             return;
         }
 
-       // PASSO 112E - Validazione finale prima del salvataggio.
-const archivioVerificato = validateArchive(a);
+        // PASSO 112E - Validazione finale prima del salvataggio.
+        const archivioVerificato = validateArchive(a);
 
-await saveEncryptedArchive(raw);
+        await saveEncryptedArchive(raw);
 
-activateArchive(archivioVerificato);
+        activateArchive(archivioVerificato);
 
         archiveMessage(
             'Importazione riuscita. Archivio cifrato salvato. Data UTC: ' +
@@ -412,416 +1071,673 @@ activateArchive(archivioVerificato);
 // Compatibilità con gli archivi precedenti in localStorage.
 
 $('archiveUnlock').onclick = async () => {
-  try {
+    try {
 
-    let archivio = await readEncryptedArchive();
+        let archivio = await readEncryptedArchive();
 
-    if (!archivio) {
-      const precedente = localStorage.getItem(ARCHIVE_KEY);
+        if (!archivio) {
+            const precedente = localStorage.getItem(ARCHIVE_KEY);
 
-      if (precedente) {
-        archivio = JSON.parse(precedente);
-      }
+            if (precedente) {
+                archivio = JSON.parse(precedente);
+            }
+        }
+
+        if (!archivio) {
+            throw new Error('Nessun archivio cifrato salvato.');
+        }
+
+        const contenuto = await decryptEnvelope(archivio);
+
+        activateArchive(contenuto);
+
+        archiveMessage('Archivio salvato sbloccato.');
+
+    } catch (e) {
+
+        archiveMessage('Sblocco non riuscito: ' + e.message);
+
     }
-
-    if (!archivio) {
-      throw new Error('Nessun archivio cifrato salvato.');
-    }
-
-    const contenuto = await decryptEnvelope(archivio);
-
-    activateArchive(contenuto);
-
-    archiveMessage('Archivio salvato sbloccato.');
-
-  } catch (e) {
-
-    archiveMessage('Sblocco non riuscito: ' + e.message);
-
-  }
 };
-$('archiveReset').onclick=async()=>{
-  if(!confirm('Cancellare l’archivio cifrato locale e ripristinare i dati fittizi? La chiave privata non sarà cancellata.'))return;
-  try {
-    await deleteEncryptedArchive();
-    localStorage.removeItem(ARCHIVE_KEY);
-    data=JSON.parse(JSON.stringify(demoData));archiveVersion=0;selected=null;
-    $('detail').style.display='none';$('q').value='';$('cat').value='';
-    archiveStatus('Archivio dimostrativo incorporato · 2 autorità');
-    archiveMessage('Demo ripristinata.');render();
-  } catch(e) {archiveMessage('Ripristino non riuscito: '+e.message);}
+$('archiveReset').onclick = async () => {
+    if (!confirm('Cancellare l’archivio cifrato locale e ripristinare i dati fittizi? La chiave privata non sarà cancellata.')) return;
+    try {
+        await deleteEncryptedArchive();
+        localStorage.removeItem(ARCHIVE_KEY);
+        data = JSON.parse(JSON.stringify(demoData)); archiveVersion = 0; selected = null;
+        $('detail').style.display = 'none'; $('q').value = ''; $('cat').value = '';
+        archiveStatus('Archivio dimostrativo incorporato · 2 autorità');
+        archiveMessage('Demo ripristinata.'); render();
+    } catch (e) { archiveMessage('Ripristino non riuscito: ' + e.message); }
 };
-function field(label,val){if(val===undefined||val===null||String(val).trim()==='')return null;const d=document.createElement('div');d.className='field';const b=document.createElement('b');b.textContent=label;const v=document.createElement('span');v.textContent=val;d.append(b,v);return d}
-function appendFields(node,items){node.replaceChildren();for(const [label,val] of items){const f=field(label,val);if(f)node.append(f)}if(!node.children.length)node.textContent='Nessun dato disponibile.'}
-function render(){const q=$('q').value.trim().toLocaleLowerCase('it');const cat=$('cat').value;const filtered=data.filter(x=>(!q||[x.titolo,x.cognome,x.nome,x.incarico,x.codice,x.categoria,x.exp].join(' ').toLocaleLowerCase('it').includes(q))&&(!cat||x.categoria===cat)&&(state==='tutti'||x.ex)).sort((a,b)=>Number(a.id)-Number(b.id));$('count').textContent=filtered.length+' risultati';$('results').replaceChildren();for(const x of filtered){const b=document.createElement('button');b.className='result';const strong=document.createElement('strong');strong.textContent=[x.titolo,x.cognome,x.nome].filter(Boolean).join(' ');const job=document.createElement('div');job.className='job';job.textContent=x.incarico;const tags=document.createElement('div');for(const v of ['Categoria '+x.categoria+(x.ex?' - EX':''),x.codice]){const s=document.createElement('span');s.className='tag';s.textContent=v;tags.append(s)}b.append(strong,job,tags);b.onclick=()=>openDetail(x);$('results').append(b)}}
-function openDetail(x){selected=x;setActiveSheetTab('memo');showGeneralInfo(true);$('memoPanel').style.display='none';$('summaryPanel').style.display='none';$('fullPanel').style.display='none';$('name').textContent=[x.titolo,x.cognome,x.nome].filter(Boolean).join(' ');$('tags').textContent='';
-const portrait=$('portrait');portrait.replaceChildren();if(x.foto){const img=document.createElement('img');img.src=x.foto;img.alt='Fotografia autorità';img.onerror=()=>portrait.textContent='Fotografia non disponibile';portrait.append(img)}else portrait.textContent='Fotografia non disponibile';
-appendFields($('institutional'),[['Titolo',x.titolo],['Incarico',x.incarico],['Data di nascita',x.nascita]]);
-$('notes').textContent=x.exp||'Nessuna annotazione.';
-appendFields($('private'),[['Telefono',x.telefono],['Cellulare',x.cellulare1],['Email principale',x.email],['Altra mail',x.altraEmail],['PEC',x.pec],['Referente',x.referente],['Telefono referente',x.telefonoReferente],['Cellulare referente',x.cellulareReferente],['Email referente',x.emailReferente],['Cellulare 2',x.cellulare2],['Indirizzo Ente Azienda',x.indirizzo],['Residenza',x.residenza]]);
-$('private').style.display='none';$('reveal').textContent='Mostra contatti';$('detail').style.display='block'}
-$('reveal').onclick=()=>{const show=$('private').style.display==='none';$('private').style.display=show?'block':'none';$('reveal').textContent=show?'Nascondi contatti':'Mostra contatti'};
-function pdfField(container,label,value){if(value===undefined||value===null||!String(value).trim())return;const p=document.createElement('div');p.className='pdf-field';const b=document.createElement('b');b.textContent=label+': ';const span=document.createElement('span');span.textContent=value;p.append(b,span);container.append(p)}
-function pdfSection(container,heading,fields){const present=fields.filter(([k,v])=>v!==undefined&&v!==null&&String(v).trim());if(!present.length)return;const h=document.createElement('h2');h.textContent=heading;container.append(h);for(const [k,v] of present)pdfField(container,k,v)}
-function putPortrait(container,x){if(!x.foto)return;const img=document.createElement('img');img.src=x.foto;img.alt='Fotografia autorità';img.onerror=()=>img.remove();container.append(img)}
-function memoNow(){const d=new Date();const z=n=>String(n).padStart(2,'0');$('memoDate').value=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;$('memoTime').value=`${z(d.getHours())}:${z(d.getMinutes())}`}
-function setActiveSheetTab(which){const ids={memo:'pdfShort',summary:'pdfSummary',full:'pdfFull'};for(const [key,id] of Object.entries(ids)){$(id).classList.toggle('secondary',key!==which);$(id).setAttribute('aria-pressed',String(key===which));}}
-function showMemo(){if(!selected)return;setActiveSheetTab('memo');$('summaryPanel').style.display='none';$('fullPanel').style.display='none';showGeneralInfo(true);$('contactsPanel').style.display='none';memoNow();$('memoNotes').value='';$('memoContact').value='';$('memoPanel').style.display='block';$('memoPanel').scrollIntoView({behavior:'smooth',block:'start'})}
-function makeMemoPdf(){if(!selected)return;const x=selected;const sheet=$('printSheet');sheet.replaceChildren();const h=document.createElement('h1');h.textContent='MEMO PER IL COMANDANTE';sheet.append(h);
-const head=document.createElement('div');head.className='memo-head';putPortrait(head,x);const person=document.createElement('div');person.className='memo-person';const n=document.createElement('h2');n.textContent=[x.titolo,x.cognome,x.nome].filter(Boolean).join(' ');person.append(n);if(x.incarico){const job=document.createElement('p');job.textContent=x.incarico;person.append(job)}head.append(person);sheet.append(head);
-const dt=document.createElement('div');dt.className='memo-date-row';pdfField(dt,'Data del contatto',$('memoDate').value?$('memoDate').value.split('-').reverse().join('/'):'');pdfField(dt,'Ora del contatto',$('memoTime').value);sheet.append(dt);
-pdfSection(sheet,'Comunicazione',[['Note',$('memoNotes').value],['Recapito del chiamante',$('memoContact').value]]);
-const foot=document.createElement('p');foot.className='pdf-foot';foot.textContent='Segreteria Mobile · Memo per il Comandante';sheet.append(foot);window.print()}
-function makeFullPdf(){if(!selected)return;const x=selected;if(!confirm('La scheda completa include recapiti e possibili dati personali. Procedere alla preparazione del PDF?'))return;const sheet=$('printSheet');sheet.replaceChildren();const h=document.createElement('h1');h.textContent='SCHEDA COMPLETA AUTORITÀ';sheet.append(h);const head=document.createElement('div');head.className='memo-head';putPortrait(head,x);const person=document.createElement('div');person.className='memo-person';const n=document.createElement('h2');n.textContent=[x.titolo,x.cognome,x.nome].filter(Boolean).join(' ');person.append(n);if(x.incarico){const job=document.createElement('p');job.textContent=x.incarico;person.append(job)}head.append(person);sheet.append(head);
-pdfSection(sheet,'Dati autorità',[['Categoria territoriale','Categoria '+x.categoria+(x.ex?' - EX':'')],['Codice',x.codice],['Data di nascita',x.nascita],['Note (EXP)',x.exp]]);
-pdfSection(sheet,'Contatti',[['Telefono',x.telefono],['Cellulare',x.cellulare1],['Email principale',x.email],['Altra mail',x.altraEmail],['PEC',x.pec],['Referente',x.referente],['Telefono referente',x.telefonoReferente],['Cellulare referente',x.cellulareReferente],['Email referente',x.emailReferente],['Cellulare 2',x.cellulare2],['Indirizzo Ente Azienda',x.indirizzo],['Residenza',x.residenza]]);
-const foot=document.createElement('p');foot.className='pdf-foot';foot.textContent='Segreteria Mobile · Scheda completa — contiene dati personali';sheet.append(foot);window.print()}
-function makeSummaryPdf(){if(!selected)return;const x=selected;const sheet=$('printSheet');sheet.replaceChildren();const h=document.createElement('h1');h.textContent='SCHEDA SINTETICA AUTORITÀ';sheet.append(h);const head=document.createElement('div');head.className='memo-head';putPortrait(head,x);const person=document.createElement('div');person.className='memo-person';const n=document.createElement('h2');n.textContent=[x.titolo,x.cognome,x.nome].filter(Boolean).join(' ');person.append(n);if(x.incarico){const job=document.createElement('p');job.textContent=x.incarico;person.append(job)}head.append(person);sheet.append(head);pdfSection(sheet,'Dati autorità',[['Categoria territoriale','Categoria '+x.categoria+(x.ex?' - EX':'')],['Codice',x.codice],...(x.exp?[['Note',x.exp]]:[])]);window.print()}
-async function shareMemo(){if(!selected)return;const x=selected;const fullName=[x.titolo,x.cognome,x.nome].filter(Boolean).join(' ');const date=$('memoDate').value?$('memoDate').value.split('-').reverse().join('/'):'';const msg=['MEMO PER IL COMANDANTE',fullName,x.incarico,'Data e ora del contatto: '+date+' '+$('memoTime').value,'Note: '+$('memoNotes').value,'Recapito del chiamante: '+$('memoContact').value].filter(Boolean).join('\n');
-if(navigator.share){const choice=confirm('OK: condividi il testo del Memo tramite le app del telefono (WhatsApp, email, ecc.).\nANNULLA: apri la stampa per salvare il Memo in PDF.');if(choice){try{await navigator.share({title:'Memo per il Comandante',text:msg})}catch(e){if(e.name!=='AbortError')alert('Condivisione non disponibile: puoi salvare il Memo come PDF.')}return}}
-else alert('Per inviare il Memo in PDF: nella finestra successiva scegli “Salva come PDF”, poi condividi il file tramite WhatsApp o email.');makeMemoPdf()}
-function buildCard(which){
- const x=selected, target=$(which==='full'?'fullBody':'summaryBody');target.replaceChildren();
- const head=document.createElement('div');head.className='card-head';
- const portrait=document.createElement('div');portrait.className='portrait';
- if(x.foto){const img=document.createElement('img');img.src=x.foto;img.alt='Fotografia autorità';img.onerror=()=>{portrait.textContent='Foto non disponibile'};portrait.append(img)}else portrait.textContent='Fotografia non disponibile';
- const person=document.createElement('div');person.className='card-person';
- const nm=document.createElement('div');nm.className='card-name';nm.textContent=[x.titolo,x.cognome,x.nome].filter(Boolean).join(' ');person.append(nm);
- const job=field('Incarico',x.incarico);if(job)person.append(job);
- head.append(portrait,person);target.append(head);
- const protocol=document.createElement('div');protocol.className='card-protocol';
- const category=['Categoria',x.categoria+(x.ex?' - EX':'')].join(' ');
- protocol.textContent='Protocollo nelle cerimonie territoriali — '+category+(x.codice?' · Codice '+x.codice:'');target.append(protocol);
- if(which==='full'){
-  const birth=field('Data di nascita',x.nascita);if(birth)target.append(birth);
- }
- const notes=document.createElement('div');notes.className='card-notes';const nh=document.createElement('h4');nh.textContent='Note';const nt=document.createElement('p');nt.textContent=x.exp||'Nessuna annotazione.';notes.append(nh,nt);target.append(notes);
- if(which==='full'){
-  const contact=document.createElement('div');contact.className='card-section';const ch=document.createElement('h4');ch.textContent='Contatti';contact.append(ch);
-  const list=document.createElement('div');list.className='card-contact-grid';
-  for(const [k,v] of [['Telefono',x.telefono],['Cellulare',x.cellulare1],['Email principale',x.email],['Altra mail',x.altraEmail],['PEC',x.pec],['Referente',x.referente],['Telefono referente',x.telefonoReferente],['Cellulare referente',x.cellulareReferente],['Email referente',x.emailReferente],['Cellulare 2',x.cellulare2],['Indirizzo Ente Azienda',x.indirizzo],['Residenza',x.residenza]]){const f=field(k,v);if(f)list.append(f)}
-  if(!list.children.length)list.textContent='Nessun contatto disponibile.';contact.append(list);target.append(contact)
- }
+function field(label, val) { if (val === undefined || val === null || String(val).trim() === '') return null; const d = document.createElement('div'); d.className = 'field'; const b = document.createElement('b'); b.textContent = label; const v = document.createElement('span'); v.textContent = val; d.append(b, v); return d }
+function appendFields(node, items) { node.replaceChildren(); for (const [label, val] of items) { const f = field(label, val); if (f) node.append(f) } if (!node.children.length) node.textContent = 'Nessun dato disponibile.' }
+function render() { const q = $('q').value.trim().toLocaleLowerCase('it'); const cat = $('cat').value; const filtered = data.filter(x => (!q || [x.titolo, x.cognome, x.nome, x.incarico, x.codice, x.categoria, x.exp].join(' ').toLocaleLowerCase('it').includes(q)) && (!cat || x.categoria === cat) && (state === 'tutti' || x.ex)).sort((a, b) => Number(a.id) - Number(b.id)); $('count').textContent = filtered.length + ' risultati'; $('results').replaceChildren(); for (const x of filtered) { const b = document.createElement('button'); b.className = 'result'; const strong = document.createElement('strong'); strong.textContent = [x.titolo, x.cognome, x.nome].filter(Boolean).join(' '); const job = document.createElement('div'); job.className = 'job'; job.textContent = x.incarico; const tags = document.createElement('div'); for (const v of ['Categoria ' + x.categoria + (x.ex ? ' - EX' : ''), x.codice]) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = v; tags.append(s) } b.append(strong, job, tags); b.onclick = () => openDetail(x); $('results').append(b) } }
+function openDetail(x) {    
+selected = x; setActiveSheetTab('memo'); showGeneralInfo(true); $('memoPanel').style.display = 'none'; $('summaryPanel').style.display = 'none'; $('fullPanel').style.display = 'none'; $('name').textContent = [x.titolo, x.cognome, x.nome].filter(Boolean).join(' '); $('tags').textContent = '';
+    const portrait = $('portrait'); portrait.replaceChildren(); if (x.foto) { const img = document.createElement('img'); img.src = x.foto; img.alt = 'Fotografia autorità'; img.onerror = () => portrait.textContent = 'Fotografia non disponibile'; portrait.append(img) } else portrait.textContent = 'Fotografia non disponibile';
+    appendFields($('institutional'), [['Titolo', x.titolo], ['Incarico', x.incarico], ['Data di nascita', x.nascita]]);
+    $('notes').textContent = x.exp || 'Nessuna annotazione.';
+    appendFields($('private'), [['Telefono', x.telefono], ['Cellulare', x.cellulare1], ['Email principale', x.email], ['Altra mail', x.altraEmail], ['PEC', x.pec], ['Referente', x.referente], ['Telefono referente', x.telefonoReferente], ['Cellulare referente', x.cellulareReferente], ['Email referente', x.emailReferente], ['Cellulare 2', x.cellulare2], ['Indirizzo Ente Azienda', x.indirizzo], ['Residenza', x.residenza]]);
+    $('private').style.display = 'none'; $('reveal').textContent = 'Mostra contatti'; $('detail').style.display = 'block'
 }
-function showGeneralInfo(show){$('generalInfoPanel').style.display=show?'block':'none';$('generalNotesPanel').style.display=show?'block':'none';$('contactsPanel').style.display=show?'block':'none'}
-function showCardPanel(which){if(!selected)return;setActiveSheetTab(which);for(const id of ['memoPanel','summaryPanel','fullPanel'])$(id).style.display='none';showGeneralInfo(false);buildCard(which);const panel=$(which==='full'?'fullPanel':'summaryPanel');panel.style.display='block';panel.scrollIntoView({behavior:'smooth',block:'start'})}
-function cancelCardPanel(){showMemo()}
-function shareCardPdf(which){if(which==='full')makeFullPdf();else makeSummaryPdf()}
-$('pdfSummary').onclick=()=>showCardPanel('summary');$('pdfFull').onclick=()=>showCardPanel('full');$('summaryShare').onclick=()=>shareCardPdf('summary');$('fullShare').onclick=()=>shareCardPdf('full');$('summaryCancel').onclick=cancelCardPanel;$('fullCancel').onclick=cancelCardPanel;
-$('pdfShort').onclick=showMemo;$('memoPrint').onclick=shareMemo;$('memoCancel').onclick=()=>{$('memoPanel').style.display='none';showGeneralInfo(true)};
-$('back').onclick=()=>{$('detail').style.display='none';$('private').style.display='none'};
-for(const id of ['q','cat'])$(id).addEventListener('input',render);
+$('reveal').onclick = () => { const show = $('private').style.display === 'none'; $('private').style.display = show ? 'block' : 'none'; $('reveal').textContent = show ? 'Nascondi contatti' : 'Mostra contatti' };
+function pdfField(container, label, value) { if (value === undefined || value === null || !String(value).trim()) return; const p = document.createElement('div'); p.className = 'pdf-field'; const b = document.createElement('b'); b.textContent = label + ': '; const span = document.createElement('span'); span.textContent = value; p.append(b, span); container.append(p) }
+function pdfSection(container, heading, fields) { const present = fields.filter(([k, v]) => v !== undefined && v !== null && String(v).trim()); if (!present.length) return; const h = document.createElement('h2'); h.textContent = heading; container.append(h); for (const [k, v] of present) pdfField(container, k, v) }
+function putPortrait(container, x) { if (!x.foto) return; const img = document.createElement('img'); img.src = x.foto; img.alt = 'Fotografia autorità'; img.onerror = () => img.remove(); container.append(img) }
+function memoNow() { const d = new Date(); const z = n => String(n).padStart(2, '0'); $('memoDate').value = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; $('memoTime').value = `${z(d.getHours())}:${z(d.getMinutes())}` }
+function setActiveSheetTab(which) { const ids = { memo: 'pdfShort', summary: 'pdfSummary', full: 'pdfFull' }; for (const [key, id] of Object.entries(ids)) { $(id).classList.toggle('secondary', key !== which); $(id).setAttribute('aria-pressed', String(key === which)); } }
+function showMemo() { if (!selected) return; setActiveSheetTab('memo'); $('summaryPanel').style.display = 'none'; $('fullPanel').style.display = 'none'; showGeneralInfo(true); $('contactsPanel').style.display = 'none'; memoNow(); $('memoNotes').value = ''; $('memoContact').value = ''; $('memoPanel').style.display = 'block'; $('memoPanel').scrollIntoView({ behavior: 'smooth', block: 'start' }) }
+function makeMemoPdf() {    
+if (!selected) return; const x = selected; const sheet = $('printSheet'); sheet.replaceChildren(); const h = document.createElement('h1'); h.textContent = 'MEMO PER IL COMANDANTE'; sheet.append(h);
+    const head = document.createElement('div'); head.className = 'memo-head'; putPortrait(head, x); const person = document.createElement('div'); person.className = 'memo-person'; const n = document.createElement('h2'); n.textContent = [x.titolo, x.cognome, x.nome].filter(Boolean).join(' '); person.append(n); if (x.incarico) { const job = document.createElement('p'); job.textContent = x.incarico; person.append(job) } head.append(person); sheet.append(head);
+    const dt = document.createElement('div'); dt.className = 'memo-date-row'; pdfField(dt, 'Data del contatto', $('memoDate').value ? $('memoDate').value.split('-').reverse().join('/') : ''); pdfField(dt, 'Ora del contatto', $('memoTime').value); sheet.append(dt);
+    pdfSection(sheet, 'Comunicazione', [['Note', $('memoNotes').value], ['Recapito del chiamante', $('memoContact').value]]);
+    const foot = document.createElement('p'); foot.className = 'pdf-foot'; foot.textContent = 'Segreteria Mobile · Memo per il Comandante'; sheet.append(foot); window.print()
+}
+function makeFullPdf() {    
+if (!selected) return; const x = selected; if (!confirm('La scheda completa include recapiti e possibili dati personali. Procedere alla preparazione del PDF?')) return; const sheet = $('printSheet'); sheet.replaceChildren(); const h = document.createElement('h1'); h.textContent = 'SCHEDA COMPLETA AUTORITÀ'; sheet.append(h); const head = document.createElement('div'); head.className = 'memo-head'; putPortrait(head, x); const person = document.createElement('div'); person.className = 'memo-person'; const n = document.createElement('h2'); n.textContent = [x.titolo, x.cognome, x.nome].filter(Boolean).join(' '); person.append(n); if (x.incarico) { const job = document.createElement('p'); job.textContent = x.incarico; person.append(job) } head.append(person); sheet.append(head);
+    pdfSection(sheet, 'Dati autorità', [['Categoria territoriale', 'Categoria ' + x.categoria + (x.ex ? ' - EX' : '')], ['Codice', x.codice], ['Data di nascita', x.nascita], ['Note (EXP)', x.exp]]);
+    pdfSection(sheet, 'Contatti', [['Telefono', x.telefono], ['Cellulare', x.cellulare1], ['Email principale', x.email], ['Altra mail', x.altraEmail], ['PEC', x.pec], ['Referente', x.referente], ['Telefono referente', x.telefonoReferente], ['Cellulare referente', x.cellulareReferente], ['Email referente', x.emailReferente], ['Cellulare 2', x.cellulare2], ['Indirizzo Ente Azienda', x.indirizzo], ['Residenza', x.residenza]]);
+    const foot = document.createElement('p'); foot.className = 'pdf-foot'; foot.textContent = 'Segreteria Mobile · Scheda completa — contiene dati personali'; sheet.append(foot); window.print()
+}
+function makeSummaryPdf() { if (!selected) return; const x = selected; const sheet = $('printSheet'); sheet.replaceChildren(); const h = document.createElement('h1'); h.textContent = 'SCHEDA SINTETICA AUTORITÀ'; sheet.append(h); const head = document.createElement('div'); head.className = 'memo-head'; putPortrait(head, x); const person = document.createElement('div'); person.className = 'memo-person'; const n = document.createElement('h2'); n.textContent = [x.titolo, x.cognome, x.nome].filter(Boolean).join(' '); person.append(n); if (x.incarico) { const job = document.createElement('p'); job.textContent = x.incarico; person.append(job) } head.append(person); sheet.append(head); pdfSection(sheet, 'Dati autorità', [['Categoria territoriale', 'Categoria ' + x.categoria + (x.ex ? ' - EX' : '')], ['Codice', x.codice], ...(x.exp ? [['Note', x.exp]] : [])]); window.print() }
+async function shareMemo() {    
+if (!selected) return; const x = selected; const fullName = [x.titolo, x.cognome, x.nome].filter(Boolean).join(' '); const date = $('memoDate').value ? $('memoDate').value.split('-').reverse().join('/') : ''; const msg = ['MEMO PER IL COMANDANTE', fullName, x.incarico, 'Data e ora del contatto: ' + date + ' ' + $('memoTime').value, 'Note: ' + $('memoNotes').value, 'Recapito del chiamante: ' + $('memoContact').value].filter(Boolean).join('\n');
+    if (navigator.share) { const choice = confirm('OK: condividi il testo del Memo tramite le app del telefono (WhatsApp, email, ecc.).\nANNULLA: apri la stampa per salvare il Memo in PDF.'); if (choice) { try { await navigator.share({ title: 'Memo per il Comandante', text: msg }) } catch (e) { if (e.name !== 'AbortError') alert('Condivisione non disponibile: puoi salvare il Memo come PDF.') } return } }
+    else alert('Per inviare il Memo in PDF: nella finestra successiva scegli “Salva come PDF”, poi condividi il file tramite WhatsApp o email.'); makeMemoPdf()
+}
+function buildCard(which) {
+    const x = selected, target = $(which === 'full' ? 'fullBody' : 'summaryBody'); target.replaceChildren();
+    const head = document.createElement('div'); head.className = 'card-head';
+    const portrait = document.createElement('div'); portrait.className = 'portrait';
+    if (x.foto) { const img = document.createElement('img'); img.src = x.foto; img.alt = 'Fotografia autorità'; img.onerror = () => { portrait.textContent = 'Foto non disponibile' }; portrait.append(img) } else portrait.textContent = 'Fotografia non disponibile';
+    const person = document.createElement('div'); person.className = 'card-person';
+    const nm = document.createElement('div'); nm.className = 'card-name'; nm.textContent = [x.titolo, x.cognome, x.nome].filter(Boolean).join(' '); person.append(nm);
+    const job = field('Incarico', x.incarico); if (job) person.append(job);
+    head.append(portrait, person); target.append(head);
+    const protocol = document.createElement('div'); protocol.className = 'card-protocol';
+    const category = ['Categoria', x.categoria + (x.ex ? ' - EX' : '')].join(' ');
+    protocol.textContent = 'Protocollo nelle cerimonie territoriali — ' + category + (x.codice ? ' · Codice ' + x.codice : ''); target.append(protocol);
+    if (which === 'full') {
+        const birth = field('Data di nascita', x.nascita); if (birth) target.append(birth);
+    }
+    const notes = document.createElement('div'); notes.className = 'card-notes'; const nh = document.createElement('h4'); nh.textContent = 'Note'; const nt = document.createElement('p'); nt.textContent = x.exp || 'Nessuna annotazione.'; notes.append(nh, nt); target.append(notes);
+    if (which === 'full') {
+        const contact = document.createElement('div'); contact.className = 'card-section'; const ch = document.createElement('h4'); ch.textContent = 'Contatti'; contact.append(ch);
+        const list = document.createElement('div'); list.className = 'card-contact-grid';
+        for (const [k, v] of [['Telefono', x.telefono], ['Cellulare', x.cellulare1], ['Email principale', x.email], ['Altra mail', x.altraEmail], ['PEC', x.pec], ['Referente', x.referente], ['Telefono referente', x.telefonoReferente], ['Cellulare referente', x.cellulareReferente], ['Email referente', x.emailReferente], ['Cellulare 2', x.cellulare2], ['Indirizzo Ente Azienda', x.indirizzo], ['Residenza', x.residenza]]) { const f = field(k, v); if (f) list.append(f) }
+        if (!list.children.length) list.textContent = 'Nessun contatto disponibile.'; contact.append(list); target.append(contact)
+    }
+}
+function showGeneralInfo(show) { $('generalInfoPanel').style.display = show ? 'block' : 'none'; $('generalNotesPanel').style.display = show ? 'block' : 'none'; $('contactsPanel').style.display = show ? 'block' : 'none' }
+function showCardPanel(which) { if (!selected) return; setActiveSheetTab(which); for (const id of ['memoPanel', 'summaryPanel', 'fullPanel']) $(id).style.display = 'none'; showGeneralInfo(false); buildCard(which); const panel = $(which === 'full' ? 'fullPanel' : 'summaryPanel'); panel.style.display = 'block'; panel.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
+function cancelCardPanel() { showMemo() }
+function shareCardPdf(which) { if (which === 'full') makeFullPdf(); else makeSummaryPdf() }
+$('pdfSummary').onclick = () => showCardPanel('summary'); $('pdfFull').onclick = () => showCardPanel('full'); $('summaryShare').onclick = () => shareCardPdf('summary'); $('fullShare').onclick = () => shareCardPdf('full'); $('summaryCancel').onclick = cancelCardPanel; $('fullCancel').onclick = cancelCardPanel;
+$('pdfShort').onclick = showMemo; $('memoPrint').onclick = shareMemo; $('memoCancel').onclick = () => { $('memoPanel').style.display = 'none'; showGeneralInfo(true) };
+$('back').onclick = () => { $('detail').style.display = 'none'; $('private').style.display = 'none' };
+for (const id of ['q', 'cat']) $(id).addEventListener('input', render);
 
 // Collaudo locale, senza autorizzazione amministrativa: solo dati fittizi.
-$('selfTest').onclick=async()=>{
- const btn=$('selfTest');btn.disabled=true;
- try{
-  if(!window.isSecureContext||!crypto?.subtle)throw Error('Web Crypto non disponibile in questa apertura.');
-  let rec=await readIdentity();
-  if(!rec){
-   const pair=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveBits']);
-   rec={privateKey:pair.privateKey,publicKey:pair.publicKey,label:'V21.1 - Dispositivo di prova',createdAt:new Date().toISOString()};
-   await saveIdentity(rec);
-  }
-  await checkIdentity();
-  const content={schema:'segreteria-mobile-v1',version:21,generatedAt:new Date().toISOString(),autorita:[
-   {id:'TEST01',titolo:'Dott.',cognome:'ESEMPIO',nome:'Andrea',incarico:'Responsabile ufficio dimostrativo',categoria:'A',codice:'A8',ex:false,exp:'Dati fittizi'},
-   {id:'TEST02',titolo:'Dott.ssa',cognome:'PROVA',nome:'Giulia',incarico:'Direttrice servizio dimostrativo',categoria:'C',codice:'C38',ex:false,exp:'Dati fittizi'},
-   {id:'TEST03',titolo:'Dott.',cognome:'COLLAUDO',nome:'Marco',incarico:'Terza autorità fittizia',categoria:'B',codice:'B10',ex:false,exp:'Dati fittizi'}
-  ]};
-  const aes=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']);
-  const raw=await crypto.subtle.exportKey('raw',aes),iv=crypto.getRandomValues(new Uint8Array(12));
-  const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv},aes,encoder.encode(JSON.stringify(content)));
-  const eph=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']);
-  const shared=await crypto.subtle.deriveBits({name:'ECDH',public:rec.publicKey},eph.privateKey,256);
-  const salt=crypto.getRandomValues(new Uint8Array(16)),wiv=crypto.getRandomValues(new Uint8Array(12));
-  const ikm=await crypto.subtle.importKey('raw',shared,'HKDF',false,['deriveKey']);
-  const wk=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt,info:encoder.encode('SegMobile-V20-wrap-v1')},ikm,{name:'AES-GCM',length:256},false,['encrypt']);
-  const wrapped=await crypto.subtle.encrypt({name:'AES-GCM',iv:wiv},wk,raw);
-  const b64=x=>btoa(String.fromCharCode(...new Uint8Array(x))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  const env={schema:'segmobile-device-envelope-v1',createdAt:new Date().toISOString(),iv:b64(iv),ciphertext:b64(ciphertext),recipients:[{fingerprint:(await identityPayload(rec)).fingerprint,label:rec.label,ephemeralPublicKey:await crypto.subtle.exportKey('jwk',eph.publicKey),salt:b64(salt),iv:b64(wiv),wrappedKey:b64(wrapped)}]};
-  const decrypted=await decryptEnvelope(env);
-  if(decrypted.autorita.length!==3)throw Error('Numero di autorità non corretto.');
-  await saveEncryptedArchive(env);activateArchive(decrypted);
-  $('selfTestStatus').textContent='PROVA RIUSCITA: archivio cifrato e decifrato, 3 autorità fittizie visualizzate. Archivio cifrato salvato per la riapertura.';
- }catch(e){$('selfTestStatus').textContent='PROVA NON RIUSCITA: '+e.message;}
- finally{btn.disabled=false;}
+$('selfTest').onclick = async () => {
+    const btn = $('selfTest'); btn.disabled = true;
+    try {
+        if (!window.isSecureContext || !crypto?.subtle) throw Error('Web Crypto non disponibile in questa apertura.');
+        let rec = await readIdentity();
+        if (!rec) {
+            const pair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']);
+            rec = { privateKey: pair.privateKey, publicKey: pair.publicKey, label: 'V21.1 - Dispositivo di prova', createdAt: new Date().toISOString() };
+            await saveIdentity(rec);
+        }
+        await checkIdentity();
+        const content = {            
+schema: 'segreteria-mobile-v1', version: 21, generatedAt: new Date().toISOString(), autorita: [
+                { id: 'TEST01', titolo: 'Dott.', cognome: 'ESEMPIO', nome: 'Andrea', incarico: 'Responsabile ufficio dimostrativo', categoria: 'A', codice: 'A8', ex: false, exp: 'Dati fittizi' },
+                { id: 'TEST02', titolo: 'Dott.ssa', cognome: 'PROVA', nome: 'Giulia', incarico: 'Direttrice servizio dimostrativo', categoria: 'C', codice: 'C38', ex: false, exp: 'Dati fittizi' },
+                { id: 'TEST03', titolo: 'Dott.', cognome: 'COLLAUDO', nome: 'Marco', incarico: 'Terza autorità fittizia', categoria: 'B', codice: 'B10', ex: false, exp: 'Dati fittizi' }
+            ]        
 };
-document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{state=b.dataset.state;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));render()});render();restoreArchive();checkIdentity().catch(e=>{$('identityStatus').textContent='Errore: '+e.message});
+        const aes = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+        const raw = await crypto.subtle.exportKey('raw', aes), iv = crypto.getRandomValues(new Uint8Array(12));
+        const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aes, encoder.encode(JSON.stringify(content)));
+        const eph = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+        const shared = await crypto.subtle.deriveBits({ name: 'ECDH', public: rec.publicKey }, eph.privateKey, 256);
+        const salt = crypto.getRandomValues(new Uint8Array(16)), wiv = crypto.getRandomValues(new Uint8Array(12));
+        const ikm = await crypto.subtle.importKey('raw', shared, 'HKDF', false, ['deriveKey']);
+        const wk = await crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt, info: encoder.encode('SegMobile-V20-wrap-v1') }, ikm, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+        const wrapped = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: wiv }, wk, raw);
+        const b64 = x => btoa(String.fromCharCode(...new Uint8Array(x))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        const env = { schema: 'segmobile-device-envelope-v1', createdAt: new Date().toISOString(), iv: b64(iv), ciphertext: b64(ciphertext), recipients: [{ fingerprint: (await identityPayload(rec)).fingerprint, label: rec.label, ephemeralPublicKey: await crypto.subtle.exportKey('jwk', eph.publicKey), salt: b64(salt), iv: b64(wiv), wrappedKey: b64(wrapped) }] };
+        const decrypted = await decryptEnvelope(env);
+        if (decrypted.autorita.length !== 3) throw Error('Numero di autorità non corretto.');
+        await saveEncryptedArchive(env); activateArchive(decrypted);
+        $('selfTestStatus').textContent = 'PROVA RIUSCITA: archivio cifrato e decifrato, 3 autorità fittizie visualizzate. Archivio cifrato salvato per la riapertura.';
+    } catch (e) { $('selfTestStatus').textContent = 'PROVA NON RIUSCITA: ' + e.message; }
+    finally { btn.disabled = false; }
+};
+document.querySelectorAll('.chip').forEach(b => b.onclick = () => { state = b.dataset.state; document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); render() }); render(); restoreArchive(); checkIdentity().catch(e => { $('identityStatus').textContent = 'Errore: ' + e.message });
 
 
 // V22.1: verifica obbligatoria della firma del registro prima di ogni utilizzo.
-const V22_ADMIN_KEY={"kty":"EC","crv":"P-256","x":"SJAFvMTe6ajJx4pAGKOMl5oWXzyu6AdBJrVfoAjrtNU","y":"tvLrc437qBilS21hzKqzW_cUdhlN3bZspJSMC0iTV4E"};
-function v22Decode64(s){if(typeof s!=='string'||!/^[A-Za-z0-9_-]+$/.test(s))throw Error('Firma in formato non valido.');const v=atob(s.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(v,c=>c.charCodeAt(0))}
-async function v22ReadVerifiedRegistry(file){
- if(!file)throw Error('Seleziona un registro V22 firmato.');
- if(file.size>1024*1024)throw Error('Registro troppo grande.');
- if(!window.isSecureContext||!crypto?.subtle)throw Error('Web Crypto non disponibile.');
- const signed=JSON.parse(await file.text());
- if(signed?.schema!=='segmobile-signed-device-registry-v1'||signed.algorithm!=='ECDSA-P256-SHA256'||!signed.registry||typeof signed.registry!=='object'||Array.isArray(signed.registry))throw Error('Registro non firmato o formato V22 non valido.');
- const signature=v22Decode64(signed.signature);
- if(signature.length!==64)throw Error('Firma digitale di lunghezza non valida.');
- const key=await crypto.subtle.importKey('jwk',V22_ADMIN_KEY,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
- const valid=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,signature,encoder.encode(JSON.stringify(signed.registry)));
- if(!valid)throw Error('FIRMA NON VALIDA: registro modificato o firmato da altro amministratore.');
- const reg=signed.registry;
- if(reg.schema!=='segmobile-device-registry-v1'||!Array.isArray(reg.devices)||reg.devices.length>8)throw Error('Registro firmato con struttura non valida.');
- return reg;
+const V22_ADMIN_KEY = { "kty": "EC", "crv": "P-256", "x": "SJAFvMTe6ajJx4pAGKOMl5oWXzyu6AdBJrVfoAjrtNU", "y": "tvLrc437qBilS21hzKqzW_cUdhlN3bZspJSMC0iTV4E" };
+function v22Decode64(s) { if (typeof s !== 'string' || !/^[A-Za-z0-9_-]+$/.test(s)) throw Error('Firma in formato non valido.'); const v = atob(s.replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(v, c => c.charCodeAt(0)) }
+async function v22ReadVerifiedRegistry(file) {
+    if (!file) throw Error('Seleziona un registro V22 firmato.');
+    if (file.size > 1024 * 1024) throw Error('Registro troppo grande.');
+    if (!window.isSecureContext || !crypto?.subtle) throw Error('Web Crypto non disponibile.');
+    const signed = JSON.parse(await file.text());
+    if (signed?.schema !== 'segmobile-signed-device-registry-v1' || signed.algorithm !== 'ECDSA-P256-SHA256' || !signed.registry || typeof signed.registry !== 'object' || Array.isArray(signed.registry)) throw Error('Registro non firmato o formato V22 non valido.');
+    const signature = v22Decode64(signed.signature);
+    if (signature.length !== 64) throw Error('Firma digitale di lunghezza non valida.');
+    const key = await crypto.subtle.importKey('jwk', V22_ADMIN_KEY, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+    const valid = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, signature, encoder.encode(JSON.stringify(signed.registry)));
+    if (!valid) throw Error('FIRMA NON VALIDA: registro modificato o firmato da altro amministratore.');
+    const reg = signed.registry;
+    if (reg.schema !== 'segmobile-device-registry-v1' || !Array.isArray(reg.devices) || reg.devices.length > 8) throw Error('Registro firmato con struttura non valida.');
+    return reg;
 }
 
 // V21.2: sola verifica locale del registro; nessuna modifica alle chiavi o al registro.
-(()=>{
- const btn=document.getElementById('registryCheck');
- const status=document.getElementById('registryStatus');
- const results=document.getElementById('registryResults');
- btn.addEventListener('click',async()=>{
-  const file=document.getElementById('registryFile').files[0];
-  results.replaceChildren();
-  if(!file){status.textContent='Seleziona il registro V22 firmato.';return;}
-  if(file.size>1024*1024){status.textContent='Registro troppo grande.';return;}
-  try{
-   const reg=await v22ReadVerifiedRegistry(file);
-   if(reg.schema!=='segmobile-device-registry-v1'||!Array.isArray(reg.devices))throw Error('Formato del registro non riconosciuto.');
-   if(reg.devices.length>8)throw Error('Il registro contiene più di 8 dispositivi.');
-   const fingerprints=new Set();
-   for(const d of reg.devices){
-    if(!d||typeof d.label!=='string'||!/^([a-f0-9]{64})$/i.test(d.fingerprint||'')||!d.publicKey||d.publicKey.kty!=='EC'||d.publicKey.crv!=='P-256'||!['autorizzato','revocato','in_attesa','in attesa','pending'].includes(d.status))throw Error('Dati di un dispositivo incompleti o non validi.');
-    if(fingerprints.has(d.fingerprint))throw Error('Impronta duplicata nel registro.');
-    fingerprints.add(d.fingerprint);
-   }
-   const authorized=reg.devices.filter(d=>d.status==='autorizzato');
-   status.textContent='Registro letto correttamente: '+reg.devices.length+' dispositivi, '+authorized.length+' autorizzati. Firma digitale valida e struttura verificata.';
-   for(const d of reg.devices){
-    const line=document.createElement('p');line.style.margin='7px 0';
-    line.textContent=(d.status==='autorizzato'?'✓ ':'– ')+d.label+' · '+d.status+' · '+d.fingerprint.slice(0,16)+'…';
-    results.append(line);
-   }
-  }catch(err){status.textContent='Verifica non riuscita: '+err.message;}
- });
+(() => {
+    const btn = document.getElementById('registryCheck');
+    const status = document.getElementById('registryStatus');
+    const results = document.getElementById('registryResults');
+    btn.addEventListener('click', async () => {
+        const file = document.getElementById('registryFile').files[0];
+        results.replaceChildren();
+        if (!file) { status.textContent = 'Seleziona il registro V22 firmato.'; return; }
+        if (file.size > 1024 * 1024) { status.textContent = 'Registro troppo grande.'; return; }
+        try {
+            const reg = await v22ReadVerifiedRegistry(file);
+            if (reg.schema !== 'segmobile-device-registry-v1' || !Array.isArray(reg.devices)) throw Error('Formato del registro non riconosciuto.');
+            if (reg.devices.length > 8) throw Error('Il registro contiene più di 8 dispositivi.');
+            const fingerprints = new Set();
+            for (const d of reg.devices) {
+                if (!d || typeof d.label !== 'string' || !/^([a-f0-9]{64})$/i.test(d.fingerprint || '') || !d.publicKey || d.publicKey.kty !== 'EC' || d.publicKey.crv !== 'P-256' || !['autorizzato', 'revocato', 'in_attesa', 'in attesa', 'pending'].includes(d.status)) throw Error('Dati di un dispositivo incompleti o non validi.');
+                if (fingerprints.has(d.fingerprint)) throw Error('Impronta duplicata nel registro.');
+                fingerprints.add(d.fingerprint);
+            }
+            const authorized = reg.devices.filter(d => d.status === 'autorizzato');
+            status.textContent = 'Registro letto correttamente: ' + reg.devices.length + ' dispositivi, ' + authorized.length + ' autorizzati. Firma digitale valida e struttura verificata.';
+            for (const d of reg.devices) {
+                const line = document.createElement('p'); line.style.margin = '7px 0';
+                line.textContent = (d.status === 'autorizzato' ? '✓ ' : '– ') + d.label + ' · ' + d.status + ' · ' + d.fingerprint.slice(0, 16) + '…';
+                results.append(line);
+            }
+        } catch (err) { status.textContent = 'Verifica non riuscita: ' + err.message; }
+    });
 })();
 
 // V21.3: cifratura multidestinatario compatibile con il formato V20, senza dati reali.
-(()=>{
- const status=document.getElementById('exportStatus'),btn=document.getElementById('exportEncrypted');
- const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
- const bytes=n=>crypto.getRandomValues(new Uint8Array(n));
- btn.addEventListener('click',async()=>{
-  btn.disabled=true;
-  try{
-   if(!window.isSecureContext||!crypto?.subtle)throw Error('Cifratura non disponibile: è necessario un contesto sicuro.');
-   const file=document.getElementById('registryFile').files[0];
-   if(!file)throw Error('Seleziona prima il registro V22 firmato.');
-   if(file.size>1024*1024)throw Error('Registro troppo grande.');
-   const reg=await v22ReadVerifiedRegistry(file);
-   if(reg.schema!=='segmobile-device-registry-v1'||!Array.isArray(reg.devices)||reg.devices.length>8)throw Error('Registro non valido.');
-   const active=reg.devices.filter(d=>d?.status==='autorizzato');
-   if(!active.length||active.length>8)throw Error('Il registro deve contenere da 1 a 8 dispositivi autorizzati.');
-   const seen=new Set(),validated=[];
-   for(const d of active){
-    if(typeof d.label!=='string'||!d.label.trim()||!/^[a-f0-9]{64}$/i.test(d.fingerprint||'')||seen.has(d.fingerprint.toLowerCase()))throw Error('Dispositivo con impronta mancante, duplicata o non valida.');
-    seen.add(d.fingerprint.toLowerCase());
-    if(d.publicKey?.kty!=='EC'||d.publicKey?.crv!=='P-256'||typeof d.publicKey.x!=='string'||typeof d.publicKey.y!=='string')throw Error('Chiave pubblica non valida.');
-    const k=d.publicKey;
-    const canonical=JSON.stringify({crv:k.crv,kty:k.kty,x:k.x,y:k.y});
-    const computed=hex(await crypto.subtle.digest('SHA-256',encoder.encode(canonical)));
-    if(computed.toLowerCase()!==d.fingerprint.toLowerCase())throw Error('Impronta non corrispondente alla chiave pubblica di '+d.label+'.');
-    validated.push({device:d,key:await crypto.subtle.importKey('jwk',k,{name:'ECDH',namedCurve:'P-256'},false,[])});
-   }
-   const content={schema:'segmobile-demo-archive-v1',authorities:[
-     {name:'Dott. ESEMPIO Andrea',role:'Responsabile ufficio dimostrativo'},
-     {name:'Dott.ssa PROVA Giulia',role:'Direttrice servizio dimostrativo'},
-     {name:'Dott. COLLAUDO Marco',role:'Terza autorità fittizia'}
-   ]};
-   const aes=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']);
-   const raw=await crypto.subtle.exportKey('raw',aes),iv=bytes(12);
-   const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv},aes,encoder.encode(JSON.stringify(content)));
-   const recipients=[];
-   for(const {device:d,key:pub} of validated){
-    const eph=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']);
-    const shared=await crypto.subtle.deriveBits({name:'ECDH',public:pub},eph.privateKey,256);
-    const salt=bytes(16),wiv=bytes(12),ikm=await crypto.subtle.importKey('raw',shared,'HKDF',false,['deriveKey']);
-    const wk=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt,info:encoder.encode('SegMobile-V20-wrap-v1')},ikm,{name:'AES-GCM',length:256},false,['encrypt']);
-    const wrapped=await crypto.subtle.encrypt({name:'AES-GCM',iv:wiv},wk,raw);
-    recipients.push({fingerprint:d.fingerprint,label:d.label,ephemeralPublicKey:await crypto.subtle.exportKey('jwk',eph.publicKey),salt:b64(salt),iv:b64(wiv),wrappedKey:b64(wrapped)});
-   }
-   downloadJSON({schema:'segmobile-device-envelope-v1',createdAt:new Date().toISOString(),iv:b64(iv),ciphertext:b64(ciphertext),recipients},'Archivio_V22_1_Cifrato_TEST.json');
-   status.textContent='ARCHIVIO CREATO: 3 autorità fittizie cifrate per '+recipients.length+' dispositivo/i autorizzato/i. File JSON scaricato. La decifratura non è ancora stata verificata.';
-  }catch(e){status.textContent='CREAZIONE NON RIUSCITA: '+e.message;}
-  finally{btn.disabled=false;}
- });
+(() => {
+    const status = document.getElementById('exportStatus'), btn = document.getElementById('exportEncrypted');
+    const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const bytes = n => crypto.getRandomValues(new Uint8Array(n));
+    btn.addEventListener('click', async () => {
+        btn.disabled = true;
+        try {
+            if (!window.isSecureContext || !crypto?.subtle) throw Error('Cifratura non disponibile: è necessario un contesto sicuro.');
+            const file = document.getElementById('registryFile').files[0];
+            if (!file) throw Error('Seleziona prima il registro V22 firmato.');
+            if (file.size > 1024 * 1024) throw Error('Registro troppo grande.');
+            const reg = await v22ReadVerifiedRegistry(file);
+            if (reg.schema !== 'segmobile-device-registry-v1' || !Array.isArray(reg.devices) || reg.devices.length > 8) throw Error('Registro non valido.');
+            const active = reg.devices.filter(d => d?.status === 'autorizzato');
+            if (!active.length || active.length > 8) throw Error('Il registro deve contenere da 1 a 8 dispositivi autorizzati.');
+            const seen = new Set(), validated = [];
+            for (const d of active) {
+                if (typeof d.label !== 'string' || !d.label.trim() || !/^[a-f0-9]{64}$/i.test(d.fingerprint || '') || seen.has(d.fingerprint.toLowerCase())) throw Error('Dispositivo con impronta mancante, duplicata o non valida.');
+                seen.add(d.fingerprint.toLowerCase());
+                if (d.publicKey?.kty !== 'EC' || d.publicKey?.crv !== 'P-256' || typeof d.publicKey.x !== 'string' || typeof d.publicKey.y !== 'string') throw Error('Chiave pubblica non valida.');
+                const k = d.publicKey;
+                const canonical = JSON.stringify({ crv: k.crv, kty: k.kty, x: k.x, y: k.y });
+                const computed = hex(await crypto.subtle.digest('SHA-256', encoder.encode(canonical)));
+                if (computed.toLowerCase() !== d.fingerprint.toLowerCase()) throw Error('Impronta non corrispondente alla chiave pubblica di ' + d.label + '.');
+                validated.push({ device: d, key: await crypto.subtle.importKey('jwk', k, { name: 'ECDH', namedCurve: 'P-256' }, false, []) });
+            }
+            const content = {                
+schema: 'segmobile-demo-archive-v1', authorities: [
+                    { name: 'Dott. ESEMPIO Andrea', role: 'Responsabile ufficio dimostrativo' },
+                    { name: 'Dott.ssa PROVA Giulia', role: 'Direttrice servizio dimostrativo' },
+                    { name: 'Dott. COLLAUDO Marco', role: 'Terza autorità fittizia' }
+                ]            
+};
+            const aes = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+            const raw = await crypto.subtle.exportKey('raw', aes), iv = bytes(12);
+            const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aes, encoder.encode(JSON.stringify(content)));
+            const recipients = [];
+            for (const { device: d, key: pub } of validated) {
+                const eph = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+                const shared = await crypto.subtle.deriveBits({ name: 'ECDH', public: pub }, eph.privateKey, 256);
+                const salt = bytes(16), wiv = bytes(12), ikm = await crypto.subtle.importKey('raw', shared, 'HKDF', false, ['deriveKey']);
+                const wk = await crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt, info: encoder.encode('SegMobile-V20-wrap-v1') }, ikm, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+                const wrapped = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: wiv }, wk, raw);
+                recipients.push({ fingerprint: d.fingerprint, label: d.label, ephemeralPublicKey: await crypto.subtle.exportKey('jwk', eph.publicKey), salt: b64(salt), iv: b64(wiv), wrappedKey: b64(wrapped) });
+            }
+            downloadJSON({ schema: 'segmobile-device-envelope-v1', createdAt: new Date().toISOString(), iv: b64(iv), ciphertext: b64(ciphertext), recipients }, 'Archivio_V22_1_Cifrato_TEST.json');
+            status.textContent = 'ARCHIVIO CREATO: 3 autorità fittizie cifrate per ' + recipients.length + ' dispositivo/i autorizzato/i. File JSON scaricato. La decifratura non è ancora stata verificata.';
+        } catch (e) { status.textContent = 'CREAZIONE NON RIUSCITA: ' + e.message; }
+        finally { btn.disabled = false; }
+    });
 })();
 </script>
 <style>
-#shareOverlay{position:fixed;inset:0;z-index:20;background:#0c1a2caa;display:none;align-items:center;justify-content:center;padding:14px}
-#shareDialog{background:white;border-radius:16px;padding:20px;width:min(100%,460px);max-height:92vh;overflow:auto;box-shadow:0 12px 40px #0004}
-#shareDialog h3{margin:0 0 7px}#shareDialog p{font-size:13px;color:#516277;line-height:1.45}
-#shareDialog button{width:100%;margin:5px 0;padding:13px;border:0;border-radius:10px;background:#193b64;color:white;font-size:15px;cursor:pointer}
-#shareDialog button.secondary{background:#e8eff8;color:#173b63}
-#shareDialog img{max-width:100%;max-height:260px;object-fit:contain;background:#f3f6f9;border:1px solid #dce3eb;border-radius:8px}
-@media (max-width: 767px) { #sharePrintPdf { display: none !important; } }
+#shareOverlay {
+    position:fixed;
+    inset:0;
+    z-index:20;
+    background:#0c1a2caa;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:14px
+}
+#shareDialog {
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    width:min(100%,460px);
+    max-height:92vh;
+    overflow:auto;
+    box-shadow:0 12px 40px #0004
+}
+#shareDialog h3 {
+    margin:0 0 7px
+}
+#shareDialog p {
+    font-size:13px;
+    color:#516277;
+    line-height:1.45
+}
+#shareDialog button {
+    width:100%;
+    margin:5px 0;
+    padding:13px;
+    border:0;
+    border-radius:10px;
+    background:#193b64;
+    color:white;
+    font-size:15px;
+    cursor:pointer
+}
+#shareDialog button.secondary {
+    background:#e8eff8;
+    color:#173b63
+}
+#shareDialog img {
+    max-width:100%;
+    max-height:260px;
+    object-fit:contain;
+    background:#f3f6f9;
+    border:1px solid #dce3eb;
+    border-radius:8px
+}
+@media (max-width: 767px) {
+    #sharePrintPdf {
+        display: none !important;
+    }
+}
 </style>
-<style id="v13shareStyle">#shareDialog .share-recipient{background:#f3f6fa;padding:12px;border-radius:10px;margin:10px 0}#shareDialog .share-recipient label{display:block;font-size:12px;font-weight:700;color:#354b64;margin:8px 0 4px}#shareDialog .share-recipient input,#shareDialog .share-recipient select{box-sizing:border-box;width:100%;border:1px solid #cad5e1;border-radius:7px;padding:9px;font-size:14px;background:white}#shareDialog .share-recipient p{font-size:11px}#shareDialog img{max-height:340px}</style><div id="shareOverlay"><div id="shareDialog" role="dialog" aria-modal="true" aria-label="Invia o condividi"><h3>Invia / Condividi</h3><p id="shareLabel"></p><div id="sharePreview" style="text-align:center;margin:10px 0"></div>
-<button id="shareWhatsApp">Condividi immagine (WhatsApp)</button><button id="shareSavePng" class="secondary">Salva immagine PNG</button><button id="sharePrintPdf" class="secondary">Stampa / Salva PDF</button><button id="shareClose" class="secondary">Annulla</button><p id="shareInfo"></p></div></div>
-<script>
-(function(){
- let kind='summary',imageBlob=null,imageUrl=null;
- const overlay=document.getElementById('shareOverlay');
- const info=document.getElementById('shareInfo');
- const niceName=()=>[selected?.cognome,selected?.nome].filter(Boolean).join('_').replace(/[^\wÀ-ÿ-]/g,'_');
- const titleMap={memo:'Memo_Comandante',summary:'Scheda_sintetica',full:'Scheda_completa'};
- const fileName=(ext)=>titleMap[kind]+'_'+niceName()+'.'+ext;
- const valid=v=>v!==undefined&&v!==null&&String(v).trim()!=='';
- const rows=()=>{
-  const x=selected, out=[];
-  const add=(a,b)=>{if(valid(b))out.push([a,String(b)])};
-  add('Incarico',x.incarico);
-  if(kind==='memo'){
-   const dt=document.getElementById('memoDate').value;
-   add('Data del contatto',dt?dt.split('-').reverse().join('/'):'');
-   add('Ora del contatto',document.getElementById('memoTime').value);
-   add('Note / comunicazione',document.getElementById('memoNotes').value);
-   add('Recapito del chiamante',document.getElementById('memoContact').value);
-   add('Note autorità',x.exp);
-  }else{
-   add('Categoria cerimonie territoriali',x.categoria?(x.categoria+(x.ex?' - EX':'')):'');
-   add('Codice',x.codice);
-   if(kind==='full')add('Data di nascita',x.nascita);
-   add('Note',x.exp||'Nessuna annotazione.');
-   if(kind==='full'){
-    out.push(['__section__','Contatti']);
-    for(const [a,b] of [['Telefono',x.telefono],['Cellulare',x.cellulare1],['Email principale',x.email],['Altra mail',x.altraEmail],['PEC',x.pec],['Referente',x.referente],['Telefono referente',x.telefonoReferente],['Cellulare referente',x.cellulareReferente],['Email referente',x.emailReferente],['Cellulare 2',x.cellulare2],['Indirizzo Ente Azienda',x.indirizzo],['Residenza',x.residenza]])add(a,b);
-   }
-  }
-  return out;
- };
- const loadPhoto=async(src)=>{if(!src)return null;return new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=embeddedPhotos[src]||src})};
- const wrap=(ctx,text,maxWidth)=>{
-  const lines=[];for(const paragraph of String(text).split(/\n/)){
-   if(!paragraph){lines.push('');continue}
-   let line='';for(const word of paragraph.split(/\s+/)){
-    const attempt=line?line+' '+word:word;
-    if(ctx.measureText(attempt).width<=maxWidth){line=attempt;continue}
-    if(line){lines.push(line);line=''}
-    if(ctx.measureText(word).width<=maxWidth){line=word;continue}
-    let part='';for(const ch of word){if(part&&ctx.measureText(part+ch).width>maxWidth){lines.push(part);part=ch}else part+=ch}line=part;
-   }lines.push(line)
-  }return lines;
- };
- async function makePng(){
-  const x=selected, W=1080, margin=72, right=W-margin, width=W-2*margin;
-  const temp=document.createElement('canvas').getContext('2d');
-  const items=[];let y=62;
-  const place=(str,font,color,maxW,lineH,space)=>{temp.font=font;const ls=wrap(temp,str,maxW);items.push({type:'text',lines:ls,font,color,x:margin,y,lineH});y+=ls.length*lineH+space};
-  const heading=kind==='memo'?'MEMO PER IL COMANDANTE':kind==='full'?'SCHEDA COMPLETA AUTORITÀ':'SCHEDA SINTETICA AUTORITÀ';
-  place(heading,'bold 34px Arial','#31567d',width,44,28);
-  const photo=await loadPhoto(x.foto);const photoW=photo?190:0;
-  const name=[x.titolo,x.cognome,x.nome].filter(Boolean).join(' ');
-  const headY=y;
-  if(photo){items.push({type:'photo',photo,x:margin,y:headY,w:190,h:225});}
-  const headX=photo?margin+220:margin;
-  temp.font='bold 43px Arial';const nameLines=wrap(temp,name,right-headX);
-  items.push({type:'text',lines:nameLines,font:'bold 43px Arial',color:'#142c4c',x:headX,y:headY+8,lineH:56});
-  y=Math.max(headY+nameLines.length*56+18,photo?headY+235:0)+20;
-  items.push({type:'rule',y});y+=34;
-  for(const [label,value] of rows()){
-   if(label==='__section__'){y+=10;place(value.toUpperCase(),'bold 31px Arial','#31567d',width,40,12);items.push({type:'rule',y});y+=24;continue}
-   place(label.toUpperCase(),'bold 26px Arial','#63758b',width,33,5);
-   place(value,'32px Arial','#172a42',width,43,22);
-  }
-  y+=35;place('Segreteria Mobile · Documento riservato','23px Arial','#63758b',width,32,12);
-  const H=Math.ceil(y+45);
-  if(H>16000)throw new Error('La scheda è troppo lunga per un’unica immagine su questo dispositivo.');
-  const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
-  const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
-  ctx.fillStyle='#193b64';ctx.fillRect(0,0,W,15);
-  for(const it of items){
-   if(it.type==='rule'){ctx.fillStyle='#dce5ef';ctx.fillRect(margin,it.y,width,2);continue}
-   if(it.type==='photo'){
-    const im=it.photo,scale=Math.min(it.w/im.width,it.h/im.height),w=im.width*scale,h=im.height*scale;
-    ctx.fillStyle='#edf1f6';ctx.fillRect(it.x,it.y,it.w,it.h);ctx.drawImage(im,it.x+(it.w-w)/2,it.y+(it.h-h)/2,w,h);continue
-   }
-   ctx.font=it.font;ctx.fillStyle=it.color;ctx.textBaseline='top';it.lines.forEach((line,i)=>ctx.fillText(line,it.x,it.y+i*it.lineH));
-  }
-  return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Impossibile creare il PNG')),'image/png'));
- }
- function close(){overlay.style.display='none';if(imageUrl)URL.revokeObjectURL(imageUrl);imageUrl=null;imageBlob=null;document.getElementById('sharePreview').replaceChildren()}
- async function open(k){if(!selected)return;kind=k;overlay.style.display='flex';info.textContent='Preparazione dell’immagine…';document.getElementById('shareLabel').textContent=titleMap[k].replaceAll('_',' ')+' — '+[selected.titolo,selected.cognome,selected.nome].filter(Boolean).join(' ');
-  document.getElementById('sharePreview').replaceChildren();imageBlob=null;
-  try{imageBlob=await makePng();imageUrl=URL.createObjectURL(imageBlob);const im=document.createElement('img');im.src=imageUrl;im.alt='Anteprima PNG';document.getElementById('sharePreview').append(im);info.textContent='L’immagine è pronta. Controlla il contenuto prima dell’invio.'}catch(e){info.textContent='Errore: '+e.message}
- }
- function save(){if(!imageBlob)return;const a=document.createElement('a');a.href=imageUrl;a.download=fileName('png');document.body.append(a);a.click();a.remove()}
- document.getElementById('shareWhatsApp').onclick=async()=>{
-  if(!imageBlob){info.textContent='L’immagine non è ancora pronta.';return}
-  if(kind==='full'&&!confirm('La scheda completa contiene dati personali. Confermi la condivisione?'))return;
-  const file=new File([imageBlob],fileName('png'),{type:'image/png'});
-  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-   try{await navigator.share({files:[file],title:titleMap[kind].replaceAll('_',' ')});info.textContent='Seleziona WhatsApp e il destinatario nel menu di condivisione del telefono.';return}
-   catch(e){if(e.name==='AbortError')return}
-  }
-  save();
-  info.textContent='Condivisione diretta non disponibile in questo browser. PNG salvato: puoi allegarlo manualmente da WhatsApp.';
- };
- document.getElementById('shareSavePng').onclick=()=>{if(!imageBlob){info.textContent='L’immagine non è pronta.';return}save();info.textContent='Salvataggio PNG richiesto al browser. Controlla la cartella Download.'};
- document.getElementById('sharePrintPdf').onclick=()=>{close();if(kind==='full'&&!confirm('La scheda completa contiene dati personali. Confermi la stampa?'))return;renderPrint(kind)};
- document.getElementById('shareClose').onclick=close;
- overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
- document.getElementById('memoPrint').onclick=()=>open('memo');
- document.getElementById('summaryShare').onclick=()=>open('summary');
- document.getElementById('fullShare').onclick=()=>open('full');
+<style id="v13shareStyle">
+#shareDialog .share-recipient {
+    background:#f3f6fa;
+    padding:12px;
+    border-radius:10px;
+    margin:10px 0
+}
+#shareDialog .share-recipient label {
+    display:block;
+    font-size:12px;
+    font-weight:700;
+    color:#354b64;
+    margin:8px 0 4px
+}
+#shareDialog .share-recipient input,#shareDialog .share-recipient select {
+    box-sizing:border-box;
+    width:100%;
+    border:1px solid #cad5e1;
+    border-radius:7px;
+    padding:9px;
+    font-size:14px;
+    background:white
+}
+#shareDialog .share-recipient p {
+    font-size:11px
+}
+#shareDialog img {
+    max-height:340px
+}
+</style>
+  <div id="shareOverlay">
+   <div aria-label="Invia o condividi" aria-modal="true" id="shareDialog" role="dialog">
+    <h3>
+     Invia / Condividi
+    </h3>
+    <p id="shareLabel">
+    </p>
+    <div id="sharePreview" style="text-align:center;margin:10px 0">
+    </div>
+    <button id="shareWhatsApp">
+     Condividi immagine (WhatsApp)
+    </button>
+    <button class="secondary" id="shareSavePng">
+     Salva immagine PNG
+    </button>
+    <button class="secondary" id="sharePrintPdf">
+     Stampa / Salva PDF
+    </button>
+    <button class="secondary" id="shareClose">
+     Annulla
+    </button>
+    <p id="shareInfo">
+    </p>
+   </div>
+  </div>
+  <script>
+(function () {
+    let kind = 'summary', imageBlob = null, imageUrl = null;
+    const overlay = document.getElementById('shareOverlay');
+    const info = document.getElementById('shareInfo');
+    const niceName = () => [selected?.cognome, selected?.nome].filter(Boolean).join('_').replace(/[^\wÀ-ÿ-]/g, '_');
+    const titleMap = { memo: 'Memo_Comandante', summary: 'Scheda_sintetica', full: 'Scheda_completa' };
+    const fileName = (ext) => titleMap[kind] + '_' + niceName() + '.' + ext;
+    const valid = v => v !== undefined && v !== null && String(v).trim() !== '';
+    const rows = () => {
+        const x = selected, out = [];
+        const add = (a, b) => { if (valid(b)) out.push([a, String(b)]) };
+        add('Incarico', x.incarico);
+        if (kind === 'memo') {
+            const dt = document.getElementById('memoDate').value;
+            add('Data del contatto', dt ? dt.split('-').reverse().join('/') : '');
+            add('Ora del contatto', document.getElementById('memoTime').value);
+            add('Note / comunicazione', document.getElementById('memoNotes').value);
+            add('Recapito del chiamante', document.getElementById('memoContact').value);
+            add('Note autorità', x.exp);
+        } else {
+            add('Categoria cerimonie territoriali', x.categoria ? (x.categoria + (x.ex ? ' - EX' : '')) : '');
+            add('Codice', x.codice);
+            if (kind === 'full') add('Data di nascita', x.nascita);
+            add('Note', x.exp || 'Nessuna annotazione.');
+            if (kind === 'full') {
+                out.push(['__section__', 'Contatti']);
+                for (const [a, b] of [['Telefono', x.telefono], ['Cellulare', x.cellulare1], ['Email principale', x.email], ['Altra mail', x.altraEmail], ['PEC', x.pec], ['Referente', x.referente], ['Telefono referente', x.telefonoReferente], ['Cellulare referente', x.cellulareReferente], ['Email referente', x.emailReferente], ['Cellulare 2', x.cellulare2], ['Indirizzo Ente Azienda', x.indirizzo], ['Residenza', x.residenza]]) add(a, b);
+            }
+        }
+        return out;
+    };
+    const loadPhoto = async (src) => { if (!src) return null; return new Promise(resolve => { const im = new Image(); im.onload = () => resolve(im); im.onerror = () => resolve(null); im.src = embeddedPhotos[src] || src }) };
+    const wrap = (ctx, text, maxWidth) => {
+        const lines = []; for (const paragraph of String(text).split(/\n/)) {
+            if (!paragraph) { lines.push(''); continue }
+            let line = ''; for (const word of paragraph.split(/\s+/)) {
+                const attempt = line ? line + ' ' + word : word;
+                if (ctx.measureText(attempt).width <= maxWidth) { line = attempt; continue }
+                if (line) { lines.push(line); line = '' }
+                if (ctx.measureText(word).width <= maxWidth) { line = word; continue }
+                let part = ''; for (const ch of word) { if (part && ctx.measureText(part + ch).width > maxWidth) { lines.push(part); part = ch } else part += ch } line = part;
+            } lines.push(line)
+        } return lines;
+    };
+    async function makePng() {
+        const x = selected, W = 1080, margin = 72, right = W - margin, width = W - 2 * margin;
+        const temp = document.createElement('canvas').getContext('2d');
+        const items = []; let y = 62;
+        const place = (str, font, color, maxW, lineH, space) => { temp.font = font; const ls = wrap(temp, str, maxW); items.push({ type: 'text', lines: ls, font, color, x: margin, y, lineH }); y += ls.length * lineH + space };
+        const heading = kind === 'memo' ? 'MEMO PER IL COMANDANTE' : kind === 'full' ? 'SCHEDA COMPLETA AUTORITÀ' : 'SCHEDA SINTETICA AUTORITÀ';
+        place(heading, 'bold 34px Arial', '#31567d', width, 44, 28);
+        const photo = await loadPhoto(x.foto); const photoW = photo ? 190 : 0;
+        const name = [x.titolo, x.cognome, x.nome].filter(Boolean).join(' ');
+        const headY = y;
+        if (photo) { items.push({ type: 'photo', photo, x: margin, y: headY, w: 190, h: 225 }); }
+        const headX = photo ? margin + 220 : margin;
+        temp.font = 'bold 43px Arial'; const nameLines = wrap(temp, name, right - headX);
+        items.push({ type: 'text', lines: nameLines, font: 'bold 43px Arial', color: '#142c4c', x: headX, y: headY + 8, lineH: 56 });
+        y = Math.max(headY + nameLines.length * 56 + 18, photo ? headY + 235 : 0) + 20;
+        items.push({ type: 'rule', y }); y += 34;
+        for (const [label, value] of rows()) {
+            if (label === '__section__') { y += 10; place(value.toUpperCase(), 'bold 31px Arial', '#31567d', width, 40, 12); items.push({ type: 'rule', y }); y += 24; continue }
+            place(label.toUpperCase(), 'bold 26px Arial', '#63758b', width, 33, 5);
+            place(value, '32px Arial', '#172a42', width, 43, 22);
+        }
+        y += 35; place('Segreteria Mobile · Documento riservato', '23px Arial', '#63758b', width, 32, 12);
+        const H = Math.ceil(y + 45);
+        if (H > 16000) throw new Error('La scheda è troppo lunga per un’unica immagine su questo dispositivo.');
+        const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#193b64'; ctx.fillRect(0, 0, W, 15);
+        for (const it of items) {
+            if (it.type === 'rule') { ctx.fillStyle = '#dce5ef'; ctx.fillRect(margin, it.y, width, 2); continue }
+            if (it.type === 'photo') {
+                const im = it.photo, scale = Math.min(it.w / im.width, it.h / im.height), w = im.width * scale, h = im.height * scale;
+                ctx.fillStyle = '#edf1f6'; ctx.fillRect(it.x, it.y, it.w, it.h); ctx.drawImage(im, it.x + (it.w - w) / 2, it.y + (it.h - h) / 2, w, h); continue
+            }
+            ctx.font = it.font; ctx.fillStyle = it.color; ctx.textBaseline = 'top'; it.lines.forEach((line, i) => ctx.fillText(line, it.x, it.y + i * it.lineH));
+        }
+        return new Promise((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('Impossibile creare il PNG')), 'image/png'));
+    }
+    function close() { overlay.style.display = 'none'; if (imageUrl) URL.revokeObjectURL(imageUrl); imageUrl = null; imageBlob = null; document.getElementById('sharePreview').replaceChildren() }
+    async function open(k) {        
+if (!selected) return; kind = k; overlay.style.display = 'flex'; info.textContent = 'Preparazione dell’immagine…'; document.getElementById('shareLabel').textContent = titleMap[k].replaceAll('_', ' ') + ' — ' + [selected.titolo, selected.cognome, selected.nome].filter(Boolean).join(' ');
+        document.getElementById('sharePreview').replaceChildren(); imageBlob = null;
+        try { imageBlob = await makePng(); imageUrl = URL.createObjectURL(imageBlob); const im = document.createElement('img'); im.src = imageUrl; im.alt = 'Anteprima PNG'; document.getElementById('sharePreview').append(im); info.textContent = 'L’immagine è pronta. Controlla il contenuto prima dell’invio.' } catch (e) { info.textContent = 'Errore: ' + e.message }
+    }
+    function save() { if (!imageBlob) return; const a = document.createElement('a'); a.href = imageUrl; a.download = fileName('png'); document.body.append(a); a.click(); a.remove() }
+    document.getElementById('shareWhatsApp').onclick = async () => {
+        if (!imageBlob) { info.textContent = 'L’immagine non è ancora pronta.'; return }
+        if (kind === 'full' && !confirm('La scheda completa contiene dati personali. Confermi la condivisione?')) return;
+        const file = new File([imageBlob], fileName('png'), { type: 'image/png' });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+            try { await navigator.share({ files: [file], title: titleMap[kind].replaceAll('_', ' ') }); info.textContent = 'Seleziona WhatsApp e il destinatario nel menu di condivisione del telefono.'; return }
+            catch (e) { if (e.name === 'AbortError') return }
+        }
+        save();
+        info.textContent = 'Condivisione diretta non disponibile in questo browser. PNG salvato: puoi allegarlo manualmente da WhatsApp.';
+    };
+    document.getElementById('shareSavePng').onclick = () => { if (!imageBlob) { info.textContent = 'L’immagine non è pronta.'; return } save(); info.textContent = 'Salvataggio PNG richiesto al browser. Controlla la cartella Download.' };
+    document.getElementById('sharePrintPdf').onclick = () => { close(); if (kind === 'full' && !confirm('La scheda completa contiene dati personali. Confermi la stampa?')) return; renderPrint(kind) };
+    document.getElementById('shareClose').onclick = close;
+    overlay.addEventListener('click', e => { if (e.target === overlay) close() });
+    document.getElementById('memoPrint').onclick = () => open('memo');
+    document.getElementById('summaryShare').onclick = () => open('summary');
+    document.getElementById('fullShare').onclick = () => open('full');
 })();
 </script>
-<script>const embeddedPhotos={"Foto_Invitati/demo.svg":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMjQwIDMwMCI+PHJlY3Qgd2lkdGg9IjI0MCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkY2U2ZjEiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSI5OCIgcj0iNDciIGZpbGw9IiM3ZDk1YWUiLz48cGF0aCBkPSJNMzQgMjc4YzAtNzAgMzktMTA4IDg2LTEwOHM4NiAzOCA4NiAxMDgiIGZpbGw9IiM3ZDk1YWUiLz48dGV4dCB4PSIxMjAiIHk9IjI5MiIgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzFiMzY1NyI+Rk9UTyBERU1PPC90ZXh0Pjwvc3ZnPg=="};document.addEventListener("DOMContentLoaded",()=>{const obs=new MutationObserver(()=>{document.querySelectorAll("img[src^='Foto_Invitati/']").forEach(im=>{const d=embeddedPhotos[im.getAttribute("src")];if(d)im.src=d})});obs.observe(document.body,{childList:true,subtree:true});});</script><style id="v12PrintStyle">
-@media print{
- @page{size:A4 portrait;margin:13mm}
- html,body{background:white!important;margin:0!important;padding:0!important}
- #printSheet{display:block!important;padding:0!important;font-family:Arial,sans-serif!important;color:#14243a!important}
- #printSheet .print-title{font-size:19pt;font-weight:700;color:#173b63;margin:0 0 15pt;padding:0 0 9pt;border-bottom:3px solid #173b63}
- #printSheet .print-card{border:1px solid #dfe6ef;border-radius:10px;padding:15pt;margin-bottom:12pt;break-inside:avoid-page}
- #printSheet .print-card h3{font-size:13pt;margin:0 0 12pt;color:#173b63}
- #printSheet .card-head{display:flex;gap:15pt;align-items:flex-start;margin:0 0 14pt}
- #printSheet .portrait{width:90pt;height:110pt;flex:0 0 90pt;margin:0;background:#f1f4f8;border-radius:8px;overflow:hidden}
- #printSheet .portrait img{float:none!important;margin:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important}
- #printSheet .card-name{font-size:15pt;font-weight:700;margin-bottom:10pt}
- #printSheet .field{font-size:10.5pt;margin:8pt 0;white-space:pre-wrap;overflow-wrap:anywhere}
- #printSheet .field b{display:block!important;min-width:0!important;font-size:9pt;color:#65758a;margin-bottom:3pt}
- #printSheet .card-protocol{font-size:11pt;margin:10pt 0}
- #printSheet .card-notes{border:1px solid #dfe6ef;border-radius:10px;padding:13pt;margin:0 0 10pt;break-inside:avoid-page}
- #printSheet .card-notes h4{font-size:12pt;margin:0 0 7pt}
- #printSheet .card-notes p{font-size:11pt;margin:0;white-space:pre-wrap}
- #printSheet .card-section{border-top:1px solid #e4e9f0;padding-top:12pt;margin-top:12pt}
- #printSheet .card-section h4{font-size:12pt;margin:0 0 10pt}
- #printSheet .print-grid{display:grid;grid-template-columns:1fr 1fr;gap:8pt}
- #printSheet .print-label{font-size:9pt;font-weight:700;color:#627187;margin-bottom:4pt}
- #printSheet .print-value{font-size:11pt;white-space:pre-wrap;overflow-wrap:anywhere}
- #printSheet .print-item{margin:8pt 0}
- #printSheet .print-foot{font-size:8pt;color:#738095;margin-top:12pt}
+<script>
+const embeddedPhotos = { "Foto_Invitati/demo.svg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMjQwIDMwMCI+PHJlY3Qgd2lkdGg9IjI0MCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNkY2U2ZjEiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSI5OCIgcj0iNDciIGZpbGw9IiM3ZDk1YWUiLz48cGF0aCBkPSJNMzQgMjc4YzAtNzAgMzktMTA4IDg2LTEwOHM4NiAzOCA4NiAxMDgiIGZpbGw9IiM3ZDk1YWUiLz48dGV4dCB4PSIxMjAiIHk9IjI5MiIgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzFiMzY1NyI+Rk9UTyBERU1PPC90ZXh0Pjwvc3ZnPg==" }; document.addEventListener("DOMContentLoaded", () => { const obs = new MutationObserver(() => { document.querySelectorAll("img[src^='Foto_Invitati/']").forEach(im => { const d = embeddedPhotos[im.getAttribute("src")]; if (d) im.src = d }) }); obs.observe(document.body, { childList: true, subtree: true }); });
+</script><style id="v12PrintStyle">
+@media print {
+    @page {
+        size:A4 portrait;
+        margin:13mm
+    }
+    html,body {
+        background:white!important;
+        margin:0!important;
+        padding:0!important
+    }
+    #printSheet {
+        display:block!important;
+        padding:0!important;
+        font-family:Arial,sans-serif!important;
+        color:#14243a!important
+    }
+    #printSheet .print-title {
+        font-size:19pt;
+        font-weight:700;
+        color:#173b63;
+        margin:0 0 15pt;
+        padding:0 0 9pt;
+        border-bottom:3px solid #173b63
+    }
+    #printSheet .print-card {
+        border:1px solid #dfe6ef;
+        border-radius:10px;
+        padding:15pt;
+        margin-bottom:12pt;
+        break-inside:avoid-page
+    }
+    #printSheet .print-card h3 {
+        font-size:13pt;
+        margin:0 0 12pt;
+        color:#173b63
+    }
+    #printSheet .card-head {
+        display:flex;
+        gap:15pt;
+        align-items:flex-start;
+        margin:0 0 14pt
+    }
+    #printSheet .portrait {
+        width:90pt;
+        height:110pt;
+        flex:0 0 90pt;
+        margin:0;
+        background:#f1f4f8;
+        border-radius:8px;
+        overflow:hidden
+    }
+    #printSheet .portrait img {
+        float:none!important;
+        margin:0!important;
+        width:100%!important;
+        height:100%!important;
+        max-width:none!important;
+        max-height:none!important;
+        object-fit:cover!important
+    }
+    #printSheet .card-name {
+        font-size:15pt;
+        font-weight:700;
+        margin-bottom:10pt
+    }
+    #printSheet .field {
+        font-size:10.5pt;
+        margin:8pt 0;
+        white-space:pre-wrap;
+        overflow-wrap:anywhere
+    }
+    #printSheet .field b {
+        display:block!important;
+        min-width:0!important;
+        font-size:9pt;
+        color:#65758a;
+        margin-bottom:3pt
+    }
+    #printSheet .card-protocol {
+        font-size:11pt;
+        margin:10pt 0
+    }
+    #printSheet .card-notes {
+        border:1px solid #dfe6ef;
+        border-radius:10px;
+        padding:13pt;
+        margin:0 0 10pt;
+        break-inside:avoid-page
+    }
+    #printSheet .card-notes h4 {
+        font-size:12pt;
+        margin:0 0 7pt
+    }
+    #printSheet .card-notes p {
+        font-size:11pt;
+        margin:0;
+        white-space:pre-wrap
+    }
+    #printSheet .card-section {
+        border-top:1px solid #e4e9f0;
+        padding-top:12pt;
+        margin-top:12pt
+    }
+    #printSheet .card-section h4 {
+        font-size:12pt;
+        margin:0 0 10pt
+    }
+    #printSheet .print-grid {
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:8pt
+    }
+    #printSheet .print-label {
+        font-size:9pt;
+        font-weight:700;
+        color:#627187;
+        margin-bottom:4pt
+    }
+    #printSheet .print-value {
+        font-size:11pt;
+        white-space:pre-wrap;
+        overflow-wrap:anywhere
+    }
+    #printSheet .print-item {
+        margin:8pt 0
+    }
+    #printSheet .print-foot {
+        font-size:8pt;
+        color:#738095;
+        margin-top:12pt
+    }
 }
 </style><script id="v12PrintLogic">
-(function(){
- const $=id=>document.getElementById(id);
- function field(label,value){if(!value)return null;const el=document.createElement('div');el.className='print-item';const l=document.createElement('div');l.className='print-label';l.textContent=label;const v=document.createElement('div');v.className='print-value';v.textContent=value;el.append(l,v);return el}
- function renderPrint(kind){if(!selected)return;const x=selected,sheet=$('printSheet');sheet.replaceChildren();const title=document.createElement('h1');title.className='print-title';title.textContent=kind==='memo'?'MEMO PER IL COMANDANTE':kind==='full'?'SCHEDA COMPLETA AUTORITÀ':'SCHEDA SINTETICA AUTORITÀ';sheet.append(title);
- const panel=document.createElement('div');panel.className='print-card';
- if(kind==='memo'){
-  const head=document.createElement('div');head.className='card-head';const pic=document.createElement('div');pic.className='portrait';if(x.foto){const im=document.createElement('img');im.src=embeddedPhotos[x.foto]||x.foto;pic.append(im)}const person=document.createElement('div');person.className='card-person';const name=document.createElement('div');name.className='card-name';name.textContent=[x.titolo,x.cognome,x.nome].filter(Boolean).join(' ');person.append(name);const job=field('Incarico',x.incarico);if(job)person.append(job);head.append(pic,person);panel.append(head);
-  const grid=document.createElement('div');grid.className='print-grid';const date=$('memoDate').value;grid.append(field('Data del contatto',date?date.split('-').reverse().join('/'):'')||document.createElement('div'),field('Ora del contatto',$('memoTime').value)||document.createElement('div'));panel.append(grid);
-  for(const [a,b] of [['Note / comunicazione',$('memoNotes').value],['Recapito del chiamante',$('memoContact').value],['Data di nascita',x.nascita]]){const f=field(a,b);if(f)panel.append(f)}
-  sheet.append(panel);const notes=document.createElement('div');notes.className='card-notes';const h=document.createElement('h4');h.textContent='Note autorità';const p=document.createElement('p');p.textContent=x.exp||'Nessuna annotazione.';notes.append(h,p);sheet.append(notes);
- }else{
-  const source=$(kind==='full'?'fullBody':'summaryBody');panel.append(source.cloneNode(true));sheet.append(panel);
- }
- const foot=document.createElement('div');foot.className='print-foot';foot.textContent='Segreteria Mobile · '+(kind==='memo'?'Memo per il Comandante':kind==='full'?'Scheda completa — dati personali':'Scheda sintetica');sheet.append(foot);
- // Allow image decoding before opening the print dialog
- const imgs=Array.from(sheet.querySelectorAll('img'));Promise.all(imgs.map(im=>im.decode?.().catch(()=>{})||Promise.resolve())).then(()=>window.print());
- }
- // Override only email/PDF and retain the existing approved screens
- // A visible fallback on desktop when the share API is unavailable
- $('shareWhatsApp').title='Su Android apre il menu di condivisione; se non disponibile, salva il PNG';
+(function () {
+    const $ = id => document.getElementById(id);
+    function field(label, value) { if (!value) return null; const el = document.createElement('div'); el.className = 'print-item'; const l = document.createElement('div'); l.className = 'print-label'; l.textContent = label; const v = document.createElement('div'); v.className = 'print-value'; v.textContent = value; el.append(l, v); return el }
+    function renderPrint(kind) {        
+if (!selected) return; const x = selected, sheet = $('printSheet'); sheet.replaceChildren(); const title = document.createElement('h1'); title.className = 'print-title'; title.textContent = kind === 'memo' ? 'MEMO PER IL COMANDANTE' : kind === 'full' ? 'SCHEDA COMPLETA AUTORITÀ' : 'SCHEDA SINTETICA AUTORITÀ'; sheet.append(title);
+        const panel = document.createElement('div'); panel.className = 'print-card';
+        if (kind === 'memo') {
+            const head = document.createElement('div'); head.className = 'card-head'; const pic = document.createElement('div'); pic.className = 'portrait'; if (x.foto) { const im = document.createElement('img'); im.src = embeddedPhotos[x.foto] || x.foto; pic.append(im) } const person = document.createElement('div'); person.className = 'card-person'; const name = document.createElement('div'); name.className = 'card-name'; name.textContent = [x.titolo, x.cognome, x.nome].filter(Boolean).join(' '); person.append(name); const job = field('Incarico', x.incarico); if (job) person.append(job); head.append(pic, person); panel.append(head);
+            const grid = document.createElement('div'); grid.className = 'print-grid'; const date = $('memoDate').value; grid.append(field('Data del contatto', date ? date.split('-').reverse().join('/') : '') || document.createElement('div'), field('Ora del contatto', $('memoTime').value) || document.createElement('div')); panel.append(grid);
+            for (const [a, b] of [['Note / comunicazione', $('memoNotes').value], ['Recapito del chiamante', $('memoContact').value], ['Data di nascita', x.nascita]]) { const f = field(a, b); if (f) panel.append(f) }
+            sheet.append(panel); const notes = document.createElement('div'); notes.className = 'card-notes'; const h = document.createElement('h4'); h.textContent = 'Note autorità'; const p = document.createElement('p'); p.textContent = x.exp || 'Nessuna annotazione.'; notes.append(h, p); sheet.append(notes);
+        } else {
+            const source = $(kind === 'full' ? 'fullBody' : 'summaryBody'); panel.append(source.cloneNode(true)); sheet.append(panel);
+        }
+        const foot = document.createElement('div'); foot.className = 'print-foot'; foot.textContent = 'Segreteria Mobile · ' + (kind === 'memo' ? 'Memo per il Comandante' : kind === 'full' ? 'Scheda completa — dati personali' : 'Scheda sintetica'); sheet.append(foot);
+        // Allow image decoding before opening the print dialog
+        const imgs = Array.from(sheet.querySelectorAll('img')); Promise.all(imgs.map(im => im.decode?.().catch(() => { }) || Promise.resolve())).then(() => window.print());
+    }
+    // Override only email/PDF and retain the existing approved screens
+    // A visible fallback on desktop when the share API is unavailable
+    $('shareWhatsApp').title = 'Su Android apre il menu di condivisione; se non disponibile, salva il PNG';
 })();
-</script><style id="v23-ui">.v23-intro{background:#e8f1fb;border-radius:12px;padding:13px 15px;margin-bottom:12px;font-size:14px;line-height:1.55}.v23-admin{border:1px solid #d5dfeb;border-radius:14px;margin:14px 0;background:#f4f7fb}.v23-admin>summary{cursor:pointer;padding:15px;font-weight:700;color:#193b64}.v23-admin>.panel{margin:10px}.v23-warning{font-size:12px;color:#7a4b18;margin:10px 0}</style>
-<script id="v23-ui-organization">document.addEventListener('DOMContentLoaded',()=>{
-const wrap=document.querySelector('main.app .wrap');const reg=document.getElementById('registryPanel');const exp=document.getElementById('exportPanel');
-if(wrap&&reg&&exp){const d=document.createElement('details');d.className='v23-admin';const summary=document.createElement('summary');summary.textContent='Amministrazione · verifica registro e creazione archivio';d.append(summary);reg.before(d);d.append(reg,exp);}
-const archive=document.getElementById('archivePanel');if(archive){const intro=document.createElement('div');intro.className='v23-intro';intro.textContent='Uso quotidiano: importa un archivio cifrato, sbloccalo con l’identità di questo dispositivo e consulta le autorità. Le operazioni amministrative sono raccolte nella sezione espandibile.';archive.before(intro);}
-const warning=document.createElement('p');warning.className='v23-warning';warning.textContent='Solo collaudo con dati fittizi. Non utilizzare con dati istituzionali reali senza verifica di sicurezza e autorizzazioni organizzative.';document.getElementById('archivePanel')?.append(warning);
-});</script></body></html>
+</script><style id="v23-ui">
+.v23-intro {
+    background:#e8f1fb;
+    border-radius:12px;
+    padding:13px 15px;
+    margin-bottom:12px;
+    font-size:14px;
+    line-height:1.55
+}
+.v23-admin {
+    border:1px solid #d5dfeb;
+    border-radius:14px;
+    margin:14px 0;
+    background:#f4f7fb
+}
+.v23-admin>summary {
+    cursor:pointer;
+    padding:15px;
+    font-weight:700;
+    color:#193b64
+}
+.v23-admin>.panel {
+    margin:10px
+}
+.v23-warning {
+    font-size:12px;
+    color:#7a4b18;
+    margin:10px 0
+}
+</style>
+<script id="v23-ui-organization">
+document.addEventListener('DOMContentLoaded', () => {
+    const wrap = document.querySelector('main.app .wrap'); const reg = document.getElementById('registryPanel'); const exp = document.getElementById('exportPanel');
+    if (wrap && reg && exp) { const d = document.createElement('details'); d.className = 'v23-admin'; const summary = document.createElement('summary'); summary.textContent = 'Amministrazione · verifica registro e creazione archivio'; d.append(summary); reg.before(d); d.append(reg, exp); }
+    const archive = document.getElementById('archivePanel'); if (archive) { const intro = document.createElement('div'); intro.className = 'v23-intro'; intro.textContent = 'Uso quotidiano: importa un archivio cifrato, sbloccalo con l’identità di questo dispositivo e consulta le autorità. Le operazioni amministrative sono raccolte nella sezione espandibile.'; archive.before(intro); }
+    const warning = document.createElement('p'); warning.className = 'v23-warning'; warning.textContent = 'Solo collaudo con dati fittizi. Non utilizzare con dati istituzionali reali senza verifica di sicurezza e autorizzazioni organizzative.'; document.getElementById('archivePanel')?.append(warning);
+});
+</script>
+ </body>
+</html>
