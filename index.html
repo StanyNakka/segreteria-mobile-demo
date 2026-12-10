@@ -389,7 +389,22 @@ input,select {
 #technicalSettings > .panel {
   margin-top: 16px;
 }
-</style></head>
+</style><style>
+/* PASSO 113I/14 - Comandi quotidiani separati dagli strumenti tecnici. */
+.archive-main-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+.archive-main-actions .pdfbtn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  text-align: center;
+}
+</style>
+</head>
 <body>
 <main class="app">
 <header class="top">
@@ -458,21 +473,23 @@ input,select {
       Archivio cifrato per dispositivo (.json)
       <input accept=".json,application/json" id="archiveFile" type="file"/>
 </label>
-<div class="pdf-actions">
-<button class="pdfbtn" id="archiveImport">
-       Verifica e importa
-      </button>
-<button class="pdfbtn secondary" id="archiveUnlock">
+<div class="archive-main-actions">
+<button class="pdfbtn" id="archiveUnlock">
        Sblocca archivio salvato
       </button>
-<button class="pdfbtn secondary" id="archiveReset">
-       Ripristina demo
+<button class="pdfbtn secondary" id="archiveImport">
+       Aggiorna archivio · verifica e importa
       </button>
 </div>
 <div class="note" id="archiveMessage" role="status">
 </div>
 
-</div><details class="panel" id="technicalSettings"><summary>Impostazioni e strumenti tecnici</summary><p class="note" id="identityStatus">
+</div><details class="panel" id="technicalSettings"><summary>Impostazioni e strumenti tecnici</summary>
+<div class="panel">
+<h3>Ripristino archivio dimostrativo</h3>
+<p class="note">Attenzione: questa operazione cancella l’archivio cifrato locale salvato sul dispositivo. Non cancella la chiave privata.</p>
+<button class="pdfbtn secondary" id="archiveReset" type="button">Ripristina demo</button>
+</div><p class="note" id="identityStatus">
       Verifica identità in corso…
      </p><label class="memo-label">
       Nome del dispositivo
