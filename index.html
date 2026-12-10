@@ -1,12 +1,13 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="it">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width,initial-scale=1" name="viewport"/>
-  <title>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
    Segreteria Mobile — V23.2 Demo unificata
   </title>
-  <style>
+<style>
 :root {
     font-family:system-ui,-apple-system,Segoe UI,sans-serif;
     color:#14243a;
@@ -374,288 +375,302 @@ input,select {
     }
 }
 </style>
- </head>
- <body>
-  <main class="app">
-   <header class="top">
-    <h1>
+<style>
+/* PASSO 113I/6 - Strumenti tecnici espandibili. */
+#technicalSettings > summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #173b63;
+  padding: 3px 0;
+}
+#technicalSettings[open] > summary {
+  margin-bottom: 16px;
+}
+#technicalSettings > .panel {
+  margin-top: 16px;
+}
+</style></head>
+<body>
+<main class="app">
+<header class="top">
+<h1>
      ▣ Segreteria Mobile
     </h1>
-    <small>
+<small>
      V23.2 · DEMO UNIFICATA · DATI FITTIZI
     </small>
-   </header>
-   <section class="wrap">
-    <input autocomplete="off" class="search" id="q" placeholder="Cerca titolo, cognome, nome, incarico, codice…"/>
-    <div class="filters" style="display:block">
-     <select id="cat">
-      <option value="">
+</header>
+<section class="wrap">
+<input autocomplete="off" class="search" id="q" placeholder="Cerca titolo, cognome, nome, incarico, codice…"/>
+<div class="filters" style="display:block">
+<select id="cat">
+<option value="">
        Tutte le categorie
       </option>
-      <option>
+<option>
        A
       </option>
-      <option>
+<option>
        B
       </option>
-      <option>
+<option>
        C
       </option>
-      <option>
+<option>
        D
       </option>
-      <option>
+<option>
        E
       </option>
-      <option>
+<option>
        NN
       </option>
-     </select>
-    </div>
-    <div class="chips">
-     <button class="chip on" data-state="tutti">
+</select>
+</div>
+<div class="chips">
+<button class="chip on" data-state="tutti">
       Tutti
      </button>
-     <button class="chip" data-state="ex">
+<button class="chip" data-state="ex">
       Ex
      </button>
-    </div>
-    <div class="panel" style="background:#e8f1fb;margin:0 0 12px">
-     <b>
+</div>
+<div class="panel" style="background:#e8f1fb;margin:0 0 12px">
+<b>
       Versione 23.2 — interfaccia unificata di prova
      </b>
-     <p class="note">
+<p class="note">
       Archivi cifrati per identità autorizzate. Solo dati fittizi. La chiave privata rimane nel browser.
      </p>
-    </div>
-    <div class="panel" id="archivePanel">
-     <h3>
+</div>
+<div class="panel" id="archivePanel">
+<h3>
       Archivio cifrato e consultazione
      </h3>
-     <div class="muted" id="archiveStatus" role="status">
+<div class="muted" id="archiveStatus" role="status">
       Archivio dimostrativo incorporato · 2 autorità
      </div>
-     <p class="note" id="identityStatus">
-      Verifica identità in corso…
-     </p>
-     <label class="memo-label">
-      Nome del dispositivo
-      <input id="deviceLabel" placeholder="Segreteria TEST"/>
-     </label>
-     <div class="pdf-actions">
-      <button class="pdfbtn secondary" id="identityCheck">
-       Verifica identità
-      </button>
-      <button class="pdfbtn secondary" id="identityGenerate">
-       Genera identità (solo nuovo dispositivo)
-      </button>
-      <button class="pdfbtn secondary" id="identityExport">
-       Scarica richiesta registrazione
-      </button>
-     </div>
-     <p class="note">
-      Genera un'identità soltanto se il browser non ne possiede già una. L'amministratore deve autorizzare la richiesta nel registro V20.
-     </p>
-     <label class="memo-label">
+
+
+
+
+<label class="memo-label">
       Archivio cifrato per dispositivo (.json)
       <input accept=".json,application/json" id="archiveFile" type="file"/>
-     </label>
-     <div class="pdf-actions">
-      <button class="pdfbtn" id="archiveImport">
+</label>
+<div class="pdf-actions">
+<button class="pdfbtn" id="archiveImport">
        Verifica e importa
       </button>
-      <button class="pdfbtn secondary" id="archiveUnlock">
+<button class="pdfbtn secondary" id="archiveUnlock">
        Sblocca archivio salvato
       </button>
-      <button class="pdfbtn secondary" id="archiveReset">
+<button class="pdfbtn secondary" id="archiveReset">
        Ripristina demo
       </button>
-     </div>
-     <div class="note" id="archiveMessage" role="status">
-     </div>
-     <div class="panel" style="background:#eef5ff">
-      <h3>
+</div>
+<div class="note" id="archiveMessage" role="status">
+</div>
+
+</div><details class="panel" id="technicalSettings"><summary>Impostazioni e strumenti tecnici</summary><p class="note" id="identityStatus">
+      Verifica identità in corso…
+     </p><label class="memo-label">
+      Nome del dispositivo
+      <input id="deviceLabel" placeholder="Segreteria TEST"/>
+</label><div class="pdf-actions">
+<button class="pdfbtn secondary" id="identityCheck">
+       Verifica identità
+      </button>
+<button class="pdfbtn secondary" id="identityGenerate">
+       Genera identità (solo nuovo dispositivo)
+      </button>
+<button class="pdfbtn secondary" id="identityExport">
+       Scarica richiesta registrazione
+      </button>
+</div><p class="note">
+      Genera un'identità soltanto se il browser non ne possiede già una. L'amministratore deve autorizzare la richiesta nel registro V20.
+     </p><div class="panel" style="background:#eef5ff">
+<h3>
        Prova tecnica facoltativa
       </h3>
-      <p class="note">
+<p class="note">
        Un solo clic: crea, se necessario, una nuova identità di prova separata dalla V20, cifra tre autorità fittizie per questa identità e le decifra. Non usa il registro amministrativo: è soltanto un test tecnico locale.
       </p>
-      <button class="pdfbtn" id="selfTest">
+<button class="pdfbtn" id="selfTest">
        Esegui prova automatica
       </button>
-      <p class="note" id="selfTestStatus" role="status">
+<p class="note" id="selfTestStatus" role="status">
        Pronto per la prova.
       </p>
-     </div>
-    </div>
-    <div class="panel" id="registryPanel">
-     <h3>
+</div><div class="panel" id="registryPanel">
+<h3>
       Registro dispositivi firmato
      </h3>
-     <p class="note">
+<p class="note">
       Accetta soltanto il registro V22 firmato dall’amministratore di collaudo. La firma viene verificata prima di mostrare le autorizzazioni.
      </p>
-     <label class="memo-label">
+<label class="memo-label">
       Registro dispositivi V22 firmato (.json)
       <input accept=".json,application/json" id="registryFile" type="file"/>
-     </label>
-     <button class="pdfbtn" id="registryCheck" type="button">
+</label>
+<button class="pdfbtn" id="registryCheck" type="button">
       Verifica registro
      </button>
-     <p class="note" id="registryStatus" role="status">
+<p class="note" id="registryStatus" role="status">
       Nessun registro verificato.
      </p>
-     <div class="note" id="registryResults">
-     </div>
-    </div>
-    <div class="panel" id="exportPanel">
-     <h3>
+<div class="note" id="registryResults">
+</div>
+</div><div class="panel" id="exportPanel">
+<h3>
       Creazione archivio cifrato
      </h3>
-     <p class="note">
+<p class="note">
       Crea un archivio cifrato con tre autorità
       <b>
        esclusivamente fittizie
       </b>
       , destinato alle chiavi pubbliche dei dispositivi autorizzati nel registro V22 firmato. Il registro non viene modificato. La V22.1 verifica obbligatoriamente la firma digitale del registro prima di cifrare. Il nuovo archivio di prova usa il formato interno dimostrativo V20, riconosciuto anche dalla V21.
      </p>
-     <button class="pdfbtn" id="exportEncrypted" type="button">
+<button class="pdfbtn" id="exportEncrypted" type="button">
       Crea archivio cifrato di prova
      </button>
-     <p class="note" id="exportStatus" role="status">
+<p class="note" id="exportStatus" role="status">
       Seleziona prima il registro V22 firmato nella sezione precedente.
      </p>
-    </div>
-    <div class="muted" id="count">
-    </div>
-    <div id="results">
-    </div>
-    <div class="footer">
+</div></details>
+
+
+<div class="muted" id="count">
+</div>
+<div id="results">
+</div>
+<div class="footer">
      DEMO con dati inventati. Puoi usarla per provare la condivisione su Android.
     </div>
-   </section>
-  </main>
-  <section class="detail" id="detail">
-   <div class="inner">
-    <button class="back" id="back">
+</section>
+</main>
+<section class="detail" id="detail">
+<div class="inner">
+<button class="back" id="back">
      ← Torna ai risultati
     </button>
-    <h2 id="name">
-    </h2>
-    <div id="tags">
-    </div>
-    <div class="pdf-actions">
-     <button class="pdfbtn" id="pdfShort">
+<h2 id="name">
+</h2>
+<div id="tags">
+</div>
+<div class="pdf-actions">
+<button class="pdfbtn" id="pdfShort">
       Memo Comandante
      </button>
-     <button class="pdfbtn secondary" id="pdfSummary">
+<button class="pdfbtn secondary" id="pdfSummary">
       Scheda sintetica
      </button>
-     <button class="pdfbtn secondary" id="pdfFull">
+<button class="pdfbtn secondary" id="pdfFull">
       Scheda completa
      </button>
-    </div>
-    <div class="panel" id="memoPanel" style="display:none">
-     <h3>
+</div>
+<div class="panel" id="memoPanel" style="display:none">
+<h3>
       Memo per il Comandante
      </h3>
-     <p class="muted">
+<p class="muted">
       I campi seguenti sono temporanei: non modificano il database.
      </p>
-     <div class="memo-grid">
-      <label>
+<div class="memo-grid">
+<label>
        Data del contatto
        <input id="memoDate" type="date"/>
-      </label>
-      <label>
+</label>
+<label>
        Ora del contatto
        <input id="memoTime" type="time"/>
-      </label>
-     </div>
-     <label class="memo-label">
+</label>
+</div>
+<label class="memo-label">
       Note / comunicazione
       <textarea id="memoNotes" placeholder="Motivo del contatto, messaggio, richiesta…" rows="4"></textarea>
-     </label>
-     <label class="memo-label">
+</label>
+<label class="memo-label">
       Telefono / cellulare / email del chiamante
       <input id="memoContact" placeholder="Recapito comunicato dal chiamante" type="text"/>
-     </label>
-     <div class="pdf-actions">
-      <button class="pdfbtn" id="memoPrint">
+</label>
+<div class="pdf-actions">
+<button class="pdfbtn" id="memoPrint">
        Invia / Condividi
       </button>
-      <button class="pdfbtn secondary" id="memoCancel">
+<button class="pdfbtn secondary" id="memoCancel">
        Annulla
       </button>
-     </div>
-    </div>
-    <div class="panel" id="summaryPanel" style="display:none">
-     <h3>
+</div>
+</div>
+<div class="panel" id="summaryPanel" style="display:none">
+<h3>
       Scheda sintetica
      </h3>
-     <div id="summaryBody">
-     </div>
-     <div class="pdf-actions">
-      <button class="pdfbtn" id="summaryShare">
+<div id="summaryBody">
+</div>
+<div class="pdf-actions">
+<button class="pdfbtn" id="summaryShare">
        Invia / Condividi
       </button>
-      <button class="pdfbtn secondary" id="summaryCancel">
+<button class="pdfbtn secondary" id="summaryCancel">
        Annulla
       </button>
-     </div>
-    </div>
-    <div class="panel" id="fullPanel" style="display:none">
-     <h3>
+</div>
+</div>
+<div class="panel" id="fullPanel" style="display:none">
+<h3>
       Scheda completa
      </h3>
-     <div id="fullBody">
-     </div>
-     <div class="pdf-actions">
-      <button class="pdfbtn" id="fullShare">
+<div id="fullBody">
+</div>
+<div class="pdf-actions">
+<button class="pdfbtn" id="fullShare">
        Invia / Condividi
       </button>
-      <button class="pdfbtn secondary" id="fullCancel">
+<button class="pdfbtn secondary" id="fullCancel">
        Annulla
       </button>
-     </div>
-    </div>
-    <div class="panel" id="generalInfoPanel">
-     <div class="portrait" id="portrait">
-     </div>
-     <h3>
+</div>
+</div>
+<div class="panel" id="generalInfoPanel">
+<div class="portrait" id="portrait">
+</div>
+<h3>
       Informazioni autorità
      </h3>
-     <div id="institutional">
-     </div>
-    </div>
-    <div class="panel" id="generalNotesPanel">
-     <h3>
+<div id="institutional">
+</div>
+</div>
+<div class="panel" id="generalNotesPanel">
+<h3>
       Note
      </h3>
-     <div id="notes">
-     </div>
-    </div>
-    <div class="panel" id="contactsPanel">
-     <h3>
+<div id="notes">
+</div>
+</div>
+<div class="panel" id="contactsPanel">
+<h3>
       Contatti
      </h3>
-     <p class="muted">
+<p class="muted">
       Questi dati vengono mostrati soltanto su richiesta.
      </p>
-     <button class="reveal" id="reveal">
+<button class="reveal" id="reveal">
       Mostra contatti
      </button>
-     <div class="private" id="private">
-     </div>
-    </div>
-    <p class="note">
+<div class="private" id="private">
+</div>
+</div>
+<p class="note">
      DEMO: nomi, incarichi, recapiti e fotografia sono fittizi. Nessun dato del database originale è incluso.
     </p>
-   </div>
-  </section>
-  <section aria-hidden="true" id="printSheet">
-  </section>
-  <script>
+</div>
+</section>
+<section aria-hidden="true" id="printSheet">
+</section>
+</body></html><script>
 // Dati interamente fittizi per il collaudo Android.
 let data = [{ "id": "TEST01", "cognome": "ESEMPIO", "nome": "Andrea", "incarico": "Responsabile di un ufficio immaginario con un incarico volutamente lungo, predisposto per verificare l'andata a capo del testo nelle immagini verticali destinate allo smartphone.", "categoria": "A", "codice": "A8", "ex": false, "nascita": "01/01/1980", "exp": "Questa è una nota dimostrativa, senza riferimenti a persone reali. Il testo è volutamente lungo per verificare che la scheda si adatti alla larghezza dello schermo e mantenga leggibili tutte le informazioni anche quando si estende su numerose righe.", "foto": "Foto_Invitati/demo.svg", "telefono": "000 0000000", "cellulare1": "000 1111111", "email": "esempio@invalid.example", "altraEmail": "altra@invalid.example", "pec": "pec@invalid.example", "referente": "Persona di esempio", "telefonoReferente": "000 2222222", "cellulareReferente": "000 3333333", "emailReferente": "referente@invalid.example", "cellulare2": "000 4444444", "indirizzo": "Via Esempio 1 — Città immaginaria", "residenza": "Indirizzo dimostrativo", "titolo": "Dott." }, { "id": "TEST02", "cognome": "PROVA", "nome": "Giulia", "incarico": "Direttrice di un servizio dimostrativo", "categoria": "C", "codice": "C38", "ex": false, "nascita": "01/01/1980", "exp": "", "foto": "Foto_Invitati/demo.svg", "telefono": "", "cellulare1": "", "email": "", "altraEmail": "", "pec": "", "referente": "", "telefonoReferente": "", "cellulareReferente": "", "emailReferente": "", "cellulare2": "", "indirizzo": "", "residenza": "", "titolo": "Dott.ssa" }];
 let state = 'tutti'; let selected = null;
