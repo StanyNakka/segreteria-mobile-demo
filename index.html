@@ -404,6 +404,35 @@ input,select {
   text-align: center;
 }
 </style>
+<style id="adaptive-ui">
+/* PASSO 113I/19 - Interfaccia adattiva. */
+body:not(.archive-unlocked) #q,
+body:not(.archive-unlocked) .filters,
+body:not(.archive-unlocked) .chips,
+body:not(.archive-unlocked) #count,
+body:not(.archive-unlocked) #results {
+    display: none;
+}
+.archive-overview {
+    padding: 11px 3px 4px;
+    font-size: 14px;
+}
+.archive-manager > summary {
+    cursor: pointer;
+    font-weight: 650;
+    color: #173b63;
+    padding: 3px 0;
+}
+.archive-manager > #archivePanel {
+    margin: 12px 0 0;
+    border: 0;
+    border-top: 1px solid #e0e6ee;
+    border-radius: 0;
+    padding: 15px 0 0;
+}
+.archive-manager #archivePanel > h3 { display: none; }
+body.archive-unlocked .archive-manager { margin: 8px 0 12px; }
+</style>
 </head>
 <body>
 <main class="app">
@@ -450,14 +479,7 @@ input,select {
       Ex
      </button>
 </div>
-<div class="panel" style="background:#e8f1fb;margin:0 0 12px">
-<b>
-      Versione 23.2 — interfaccia unificata di prova
-     </b>
-<p class="note">
-      Archivi cifrati per identità autorizzate. Solo dati fittizi. La chiave privata rimane nel browser.
-     </p>
-</div>
+<div class="archive-overview muted" id="archiveOverview" role="status">Archivio cifrato · verifica in corso…</div>
 <div class="panel" id="archivePanel">
 <h3>
       Archivio cifrato e consultazione
@@ -769,6 +791,20 @@ let archiveVersion = 0;
 function archiveStatus(message) { $('archiveStatus').textContent = message }
 function archiveMessage(message) { $('archiveMessage').textContent = message }
 
+// PASSO 113I/19 - La rubrica compare solo dopo lo sblocco.
+function updateArchiveUI(unlocked) {
+    document.body.classList.toggle('archive-unlocked', unlocked);
+    const manager = $('archiveManager');
+    if (manager) manager.open = !unlocked;
+    const overview = $('archiveOverview');
+    if (overview) {
+        overview.textContent = unlocked
+            ? $('archiveStatus').textContent
+            : $('archiveStatus').textContent;
+    }
+}
+
+
 function validateArchive(raw) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
         throw Error('Formato archivio non valido.');
@@ -901,6 +937,7 @@ function activateArchive(a) {
         ' autorità'
     );
 
+    updateArchiveUI(true);
     render();
 }
 const ID_DB = 'segmobile-v21-identity-demo', ID_STORE = 'keys', encoder = new TextEncoder(), decoder = new TextDecoder();
@@ -957,6 +994,7 @@ async function restoreArchive() {
         if (archivio || precedente) {
             archiveStatus('Archivio cifrato salvato · bloccato');
             archiveMessage('Archivio presente. Premi «Sblocca archivio salvato».');
+            updateArchiveUI(false);
         }
     } catch (e) {
         archiveMessage('Controllo archivio non riuscito: ' + e.message);
@@ -1139,7 +1177,7 @@ $('archiveReset').onclick = async () => {
         data = JSON.parse(JSON.stringify(demoData)); archiveVersion = 0; selected = null;
         $('detail').style.display = 'none'; $('q').value = ''; $('cat').value = '';
         archiveStatus('Archivio dimostrativo incorporato · 2 autorità');
-        archiveMessage('Demo ripristinata.'); render();
+        archiveMessage('Demo ripristinata.'); updateArchiveUI(false); render();
     } catch (e) { archiveMessage('Ripristino non riuscito: ' + e.message); }
 };
 function field(label, val) { if (val === undefined || val === null || String(val).trim() === '') return null; const d = document.createElement('div'); d.className = 'field'; const b = document.createElement('b'); b.textContent = label; const v = document.createElement('span'); v.textContent = val; d.append(b, v); return d }
@@ -1765,10 +1803,26 @@ if (!selected) return; const x = selected, sheet = $('printSheet'); sheet.replac
 </style>
 <script id="v23-ui-organization">
 document.addEventListener('DOMContentLoaded', () => {
-    const wrap = document.querySelector('main.app .wrap'); const reg = document.getElementById('registryPanel'); const exp = document.getElementById('exportPanel');
-    if (wrap && reg && exp) { const d = document.createElement('details'); d.className = 'v23-admin'; const summary = document.createElement('summary'); summary.textContent = 'Amministrazione · verifica registro e creazione archivio'; d.append(summary); reg.before(d); d.append(reg, exp); }
-    const archive = document.getElementById('archivePanel'); if (archive) { const intro = document.createElement('div'); intro.className = 'v23-intro'; intro.textContent = 'Uso quotidiano: importa un archivio cifrato, sbloccalo con l’identità di questo dispositivo e consulta le autorità. Le operazioni amministrative sono raccolte nella sezione espandibile.'; archive.before(intro); }
-    const warning = document.createElement('p'); warning.className = 'v23-warning'; warning.textContent = 'Solo collaudo con dati fittizi. Non utilizzare con dati istituzionali reali senza verifica di sicurezza e autorizzazioni organizzative.'; document.getElementById('archivePanel')?.append(warning);
+    const archive = document.getElementById('archivePanel');
+    if (!archive) return;
+
+    // Non ricreare pulsanti o campi: sposta il pannello esistente.
+    const manager = document.createElement('details');
+    manager.id = 'archiveManager';
+    manager.className = 'panel archive-manager';
+    const summary = document.createElement('summary');
+    summary.textContent = 'Gestione archivio · sblocco e aggiornamento';
+    manager.append(summary);
+    archive.before(manager);
+    manager.append(archive);
+
+    const warning = document.createElement('p');
+    warning.className = 'v23-warning';
+    warning.textContent = 'Solo collaudo con dati fittizi. Non utilizzare con dati istituzionali reali senza verifica di sicurezza e autorizzazioni organizzative.';
+    archive.append(warning);
+
+    // All'apertura: archivio bloccato, nessuna autorità dimostrativa visibile.
+    updateArchiveUI(false);
 });
 </script>
  </body>
