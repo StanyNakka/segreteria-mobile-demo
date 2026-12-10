@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>
-   Segreteria Mobile — V23.2 Demo unificata
-  </title>
+   Segreteria Mobile — Archivio Autorità
+</title>
 <style>
 :root {
     font-family:system-ui,-apple-system,Segoe UI,sans-serif;
@@ -441,7 +441,7 @@ body.archive-unlocked .archive-manager { margin: 8px 0 12px; }
      ▣ Segreteria Mobile
     </h1>
 <small>
-     V23.2 · DEMO UNIFICATA · DATI FITTIZI
+     ARCHIVIO AUTORITÀ · VERSIONE OPERATIVA
     </small>
 </header>
 <section class="wrap">
@@ -702,15 +702,12 @@ body.archive-unlocked .archive-manager { margin: 8px 0 12px; }
 <div class="private" id="private">
 </div>
 </div>
-<p class="note">
-     DEMO: nomi, incarichi, recapiti e fotografia sono fittizi. Nessun dato del database originale è incluso.
-    </p>
 </div>
 </section>
 <section aria-hidden="true" id="printSheet">
 </section>
 </body></html><script>
-// Dati interamente fittizi per il collaudo Android.
+// Dati dimostrativi iniziali, sostituiti dopo lo sblocco dell'archivio cifrato.
 let data = [{ "id": "TEST01", "cognome": "ESEMPIO", "nome": "Andrea", "incarico": "Responsabile di un ufficio immaginario con un incarico volutamente lungo, predisposto per verificare l'andata a capo del testo nelle immagini verticali destinate allo smartphone.", "categoria": "A", "codice": "A8", "ex": false, "nascita": "01/01/1980", "exp": "Questa è una nota dimostrativa, senza riferimenti a persone reali. Il testo è volutamente lungo per verificare che la scheda si adatti alla larghezza dello schermo e mantenga leggibili tutte le informazioni anche quando si estende su numerose righe.", "foto": "Foto_Invitati/demo.svg", "telefono": "000 0000000", "cellulare1": "000 1111111", "email": "esempio@invalid.example", "altraEmail": "altra@invalid.example", "pec": "pec@invalid.example", "referente": "Persona di esempio", "telefonoReferente": "000 2222222", "cellulareReferente": "000 3333333", "emailReferente": "referente@invalid.example", "cellulare2": "000 4444444", "indirizzo": "Via Esempio 1 — Città immaginaria", "residenza": "Indirizzo dimostrativo", "titolo": "Dott." }, { "id": "TEST02", "cognome": "PROVA", "nome": "Giulia", "incarico": "Direttrice di un servizio dimostrativo", "categoria": "C", "codice": "C38", "ex": false, "nascita": "01/01/1980", "exp": "", "foto": "Foto_Invitati/demo.svg", "telefono": "", "cellulare1": "", "email": "", "altraEmail": "", "pec": "", "referente": "", "telefonoReferente": "", "cellulareReferente": "", "emailReferente": "", "cellulare2": "", "indirizzo": "", "residenza": "", "titolo": "Dott.ssa" }];
 let state = 'tutti'; let selected = null;
 const $ = id => document.getElementById(id);
@@ -1818,7 +1815,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const warning = document.createElement('p');
     warning.className = 'v23-warning';
-    warning.textContent = 'Solo collaudo con dati fittizi. Non utilizzare con dati istituzionali reali senza verifica di sicurezza e autorizzazioni organizzative.';
+    warning.textContent = 'Archivio riservato. Utilizzare esclusivamente su dispositivi autorizzati e custodire con attenzione i documenti esportati.';
     archive.append(warning);
 
     // All'apertura: archivio bloccato, nessuna autorità dimostrativa visibile.
